@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eligibility One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: a working tool. Slim top bar, one main column; the study editor splits into form (left) and paper preview (right). */
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --sunk: #e9edf2;
+  --ink: #18212d;
+  --muted: #5a6676;
+  --line: #d3dae3;
+  --accent: #245a8c;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3edf7;
+  --good: #1f7a4d;
+  --good-soft: #e3f3ea;
+  --warn: #8a5a00;
+  --warn-soft: #fdf1d3;
+  --bad: #a8322d;
+  --bad-soft: #f9e6e4;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --shadow: 0 1px 2px rgba(20, 30, 45, .08), 0 6px 18px rgba(20, 30, 45, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12171e; --surface: #1a212b; --sunk: #232c38; --ink: #e6ebf2; --muted: #9aa7b8; --line: #323d4c;
+    --accent: #7db4e6; --accent-ink: #0d1722; --accent-soft: #203246;
+    --good: #6cc797; --good-soft: #1b3328; --warn: #e3b860; --warn-soft: #3a2f16; --bad: #ee8f89; --bad-soft: #3d2221;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12171e; --surface: #1a212b; --sunk: #232c38; --ink: #e6ebf2; --muted: #9aa7b8; --line: #323d4c;
+  --accent: #7db4e6; --accent-ink: #0d1722; --accent-soft: #203246;
+  --good: #6cc797; --good-soft: #1b3328; --warn: #e3b860; --warn-soft: #3a2f16; --bad: #ee8f89; --bad-soft: #3d2221;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 15px; font-weight: 600; }
+.mono { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+.top { display: flex; align-items: center; gap: 24px; padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.brand { font-weight: 700; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.brand-mark { width: 14px; height: 18px; border-radius: 2px; background: linear-gradient(to right, var(--good) 0 46%, transparent 46% 54%, var(--bad) 54% 100%); }
+.nav { display: flex; gap: 4px; }
+.nav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: var(--muted); font-weight: 500; }
+.nav a:hover { background: var(--sunk); color: var(--ink); }
+.nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+
+.notices { display: flex; flex-direction: column; gap: 6px; padding: 0 20px; }
+.notice { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--warn-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); display: flex; gap: 10px; align-items: baseline; }
+.notice.bad { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.notice b { color: var(--warn); } .notice.bad b { color: var(--bad); }
+
+.app { padding: 20px; max-width: 1500px; margin: 0 auto; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.card > h2 { margin-bottom: 4px; }
+
+button, .btn { font: inherit; font-weight: 500; padding: 7px 13px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+button:hover:not(:disabled), .btn:hover { border-color: var(--accent); color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+button.primary:hover:not(:disabled) { filter: brightness(1.08); color: var(--accent-ink); }
+button.danger:hover:not(:disabled), button.confirming { border-color: var(--bad); color: var(--bad); }
+button.confirming { background: var(--bad-soft); }
+button.icon { padding: 3px 7px; min-width: 28px; justify-content: center; font-size: 13px; line-height: 1.3; color: var(--muted); }
+button.ghost { border-color: transparent; background: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+input[type="text"], input[type="search"], textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; width: 100%; }
+textarea { resize: none; overflow: hidden; display: block; line-height: 1.4; }
+textarea.tall { resize: vertical; overflow: auto; min-height: 96px; }
+input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+label.lab { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.chip.good { background: var(--good-soft); color: var(--good); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.accent { background: var(--accent-soft); color: var(--accent); }
+
+.gate { max-width: 380px; margin: 9vh auto 0; display: flex; flex-direction: column; gap: 10px; }
+.gate p { margin: 0 0 6px; }
+input[type="password"] { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; width: 100%; }
+
+/* library */
+.lib-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.lib-tools input[type="search"] { max-width: 340px; }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table.lib { width: 100%; border-collapse: collapse; min-width: 760px; }
+table.lib th { text-align: left; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.lib td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.lib tr:last-child td { border-bottom: 0; }
+table.lib tbody tr { cursor: pointer; }
+table.lib tbody tr:hover { background: var(--accent-soft); }
+table.lib td.check, table.lib th.check { width: 34px; padding-right: 0; }
+table.lib .t { font-weight: 600; }
+table.lib .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.empty { text-align: center; padding: 44px 20px; }
+.empty p { color: var(--muted); max-width: 52ch; margin: 8px auto 16px; }
+
+/* add */
+.add-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.drop { border: 1.5px dashed var(--line); border-radius: 9px; padding: 14px; text-align: center; color: var(--muted); }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.queue { display: flex; flex-direction: column; }
+.q-row { display: grid; grid-template-columns: 118px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.q-row:last-child { border-bottom: 0; }
+.q-state { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: sp .8s linear infinite; display: inline-block; }
+@keyframes sp { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; border-top-color: var(--line); } }
+details.alt summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+details.alt[open] summary { margin-bottom: 10px; }
+
+/* editor */
+.ed-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.ed-head h1 { font-size: 18px; }
+.ed-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.ed-form { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ed-side { position: sticky; top: 62px; min-width: 0; display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 78px); }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.side-body { overflow: auto; border-radius: 10px; min-height: 200px; flex: 1 1 auto; }
+.fit { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.paper-wrap.whole canvas { width: auto; max-width: 100%; max-height: calc(100vh - 170px); }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+.paper-wrap { background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.paper-wrap canvas { width: 100%; max-width: 760px; height: auto; background: #fff; box-shadow: var(--shadow); display: block; }
+.fit { font-size: 12.5px; color: var(--muted); }
+
+.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; border-left: 4px solid var(--line); }
+.sec.inc { border-left-color: var(--good); } .sec.exc { border-left-color: var(--bad); } .sec.warn { border-left-color: var(--warn); } .sec.neutral { border-left-color: var(--accent); }
+.sec.off { opacity: .62; }
+.sec-head { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.sec-head input.title { font-weight: 700; flex: 1 1 160px; width: auto; }
+.sec-head input.tag { flex: 1 1 160px; width: auto; color: var(--muted); }
+.sec-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.sec-opts { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); padding: 0 12px 10px; }
+.sec-opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.grp { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+.grp + .grp { border-top: 1px dashed var(--line); padding-top: 10px; }
+.grp-head { display: flex; gap: 6px; align-items: center; }
+.grp-head input { font-weight: 600; font-size: 12.5px; letter-spacing: .03em; text-transform: uppercase; }
+.it { display: flex; gap: 6px; align-items: flex-start; }
+.it.sub { margin-left: 26px; }
+.it .src { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); min-width: 30px; padding-top: 9px; text-align: right; }
+.it .tools { display: flex; gap: 2px; opacity: .55; }
+.it:hover .tools, .it:focus-within .tools, .grp-head:hover .tools, .grp-head:focus-within .tools { opacity: 1; }
+.grp-head .tools { display: flex; gap: 2px; opacity: .55; }
+.adders { display: flex; gap: 8px; flex-wrap: wrap; }
+.adders button { font-size: 12.5px; padding: 4px 10px; color: var(--muted); border-style: dashed; }
+.medgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr) auto; gap: 6px; align-items: center; }
+.medgrid .colhead { font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+.medgrid .tools { opacity: .55; } .medgrid .tools:hover, .medgrid .tools:focus-within { opacity: 1; }
+@media (max-width: 560px) { .medgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .medgrid .colhead { display: none; } }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 6px; align-items: center; }
+.hint { font-size: 12px; color: var(--muted); }
+
+.reg { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.reg h3 { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.reg ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.reg li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reg li .id { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); padding-top: 1px; }
+.reg li.miss { background: var(--bad-soft); border-radius: 6px; padding: 4px 6px; margin: 0 -6px; }
+.chk-line { display: flex; gap: 8px; align-items: baseline; }
+.chk-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+.chk-list li { margin-bottom: 5px; overflow-wrap: anywhere; }
+
+@media (max-width: 980px) {
+  .ed-grid, .add-grid { grid-template-columns: minmax(0, 1fr); }
+  .ed-side { position: static; max-height: none; }
+  .app { padding: 16px; }
+}
+@media (max-width: 480px) {
+  .top { gap: 10px; padding: 10px 16px; flex-wrap: wrap; }
+  .q-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .q-state { justify-content: flex-start; }
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Eligibility One-Pagers</div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#library" id="nav-library">Library</a>
+    <a href="#add" id="nav-add">Add studies</a>
+  </nav>
+</header>
+<div id="notices" class="notices" aria-live="polite"></div>
+<main id="app" class="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* Standalone build: stands in for the Claude page services with calls to the app's own API. */
+(function () {
+  'use strict';
+  var API = 'https://vbgdgsereklhhpurikpg.supabase.co/functions/v1/nct-onepagers';
+  var KEY = 'eop-pass';
+  function getPass() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return window.__eopPass || ''; } }
+  function setPass(p) { window.__eopPass = p; try { if (p) localStorage.setItem(KEY, p); else localStorage.removeItem(KEY); } catch (e) { /* kept for this visit only */ } }
+  async function api(action, extra, pass) {
+    var body = Object.assign({ action: action, password: pass == null ? getPass() : pass }, extra || {});
+    var res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (res.status === 401) {
+      if (pass == null) { setPass(''); location.reload(); }
+      throw { code: 'bad_password' };
+    }
+    var data = null; try { data = await res.json(); } catch (e) { /* handled below */ }
+    if (!res.ok || !data) throw { code: res.status === 413 ? 'invalid_argument' : 'unavailable', message: (data && data.error) || String(res.status) };
+    return data;
+  }
+
+  /* Studies and saved medication lists share one table; lists are stored under ids that start with LIST-. */
+  var maps = { studies: new Map(), medlists: new Map() }, subs = { studies: [], medlists: [] }, loaded = false, lastSig = '', pending = 0;
+  function listKey(id) { return ('LIST-' + String(id).toUpperCase().replace(/[^A-Z0-9\-]/g, '-')).slice(0, 40); }
+  function snap(name) {
+    return { metadata: { fromCache: false, hasPendingWrites: false }, docs: Array.from(maps[name].entries()).map(function (e) { return { id: e[0], exists: true, data: function () { return e[1]; } }; }) };
+  }
+  function fire(name) { subs[name].forEach(function (s) { try { s.next(snap(name)); } catch (e) { /* listener error */ } }); }
+  async function refresh() {
+    if (pending) return;
+    try {
+      var r = await api('list'); if (pending) return;
+      var sig = JSON.stringify(r.studies || []);
+      if (loaded && sig === lastSig) return;
+      lastSig = sig;
+      maps.studies = new Map(); maps.medlists = new Map();
+      (r.studies || []).forEach(function (d) {
+        if (!d || !d.nct) return;
+        if (/^LIST-/.test(d.nct)) { if (d.medlist && d.medlist.name) maps.medlists.set(d.listId || d.nct.slice(5).toLowerCase(), d.medlist); }
+        else maps.studies.set(d.nct, d);
+      });
+      loaded = true; fire('studies'); fire('medlists');
+    } catch (e) { if (!loaded) subs.studies.forEach(function (s) { if (s.error) s.error(e); }); }
+  }
+  var db = {
+    collection: function (name) {
+      return { onSnapshot: function (next, error) {
+        if (!maps[name]) { setTimeout(function () { next({ metadata: { fromCache: false }, docs: [] }); }, 0); return function () {}; }
+        subs[name].push({ next: next, error: error });
+        if (loaded) setTimeout(function () { next(snap(name)); }, 0); else if (name === 'studies') refresh();
+        return function () {};
+      } };
+    },
+    doc: function (path) {
+      var name = path.split('/')[0], id = path.split('/')[1];
+      async function run(fn) { pending += 1; try { await fn(); } finally { pending -= 1; } fire(name); }
+      return {
+        set: async function (v) {
+          var copy = JSON.parse(JSON.stringify(v));
+          if (name === 'studies') await run(async function () { await api('save', { doc: v }); maps.studies.set(id, copy); });
+          else if (name === 'medlists') await run(async function () { await api('save', { doc: { nct: listKey(id), listId: id, page: {}, medlist: copy } }); maps.medlists.set(id, copy); });
+        },
+        delete: async function () {
+          if (name === 'studies') await run(async function () { await api('delete', { nct: id }); maps.studies.delete(id); });
+          else if (name === 'medlists') await run(async function () { await api('delete', { nct: listKey(id) }); maps.medlists.delete(id); });
+        }
+      };
+    }
+  };
+  setInterval(function () { if (loaded && document.visibilityState === 'visible') refresh(); }, 60000);
+  window.addEventListener('focus', function () { if (loaded) refresh(); });
+
+  var mcp = { callTool: async function (server, tool, input) {
+    var ids = String((input && input.query) || '').match(/NCT\d{8}/g) || [];
+    try { var r = await api('fetch', { ncts: ids }); return { payload: [{ nct_payload: r.results }] }; }
+    catch (e) { throw { code: 'server_unavailable', message: 'fetch failed' }; }
+  } };
+  var downloads = { save: async function (o) {
+    var blob = o.data instanceof Blob ? o.data : new Blob([o.data]);
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = o.filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    return { status: 'saved' };
+  } };
+  var caps = { db: db, mcp: mcp, downloads: downloads, sample: null, user: { can: async function () { return true; } } };
+  window.claude = { use: function (n) { return Promise.resolve(caps[n] || null); } };
+  window.NCT_CONFIG = {
+    noAI: true,
+    unlocked: function () { return !!getPass(); },
+    gate: async function (p) {
+      try { await api('ping', null, p); setPass(p); return true; }
+      catch (e) { return e && e.code === 'bad_password' ? false : null; }
+    }
+  };
+})();
+
+</script>
+<script>
+/* NCT one-pager engine: registry parsing, AI prompt, checks, page layout, PDF + canvas rendering.
+   Pure logic: no DOM, no network. Exposed as global NCTE. */
+(function (root) {
+  'use strict';
+
+  var PW = 612, PH = 792, M = 30, GUT = 16, COLW = (PW - 2 * M - GUT) / 2;
+  var MIN_SCALE = 0.77, BASE_BODY = 9.6;
+  var ASC = 0.905, DESC = 0.212;
+  var C = {
+    ink: '#1b2430', mute: '#5b6675', rule: '#d5dae1', strip: '#f2f4f7', paper: '#ffffff',
+    inc: '#1f7a4d', incBg: '#e8f4ed', exc: '#a8322d', excBg: '#f9eae8',
+    neu: '#2f5d8a', neuBg: '#e9f0f7', warn: '#7a5a00', warnBg: '#fff6dc', plainBg: '#f2f4f7'
+  };
+
+  /* ---------- registry helpers ---------- */
+
+  function unesc(s) {
+    return String(s || '').replace(/\\([\[\]<>*_#~`()|.+\-!=])/g, '$1').replace(/\r/g, '');
+  }
+  function phaseLabel(phases) {
+    if (!phases || !phases.length) return '';
+    var n = phases.map(function (p) {
+      if (p === 'NA') return '';
+      if (p === 'EARLY_PHASE1') return 'Early 1';
+      return String(p).replace(/^PHASE/i, '');
+    }).filter(Boolean);
+    return n.length ? 'Phase ' + n.join('/') : '';
+  }
+  function ageLabel(min, max) {
+    function part(a) {
+      if (!a) return null;
+      var m = /^(\d+)\s*(\w+)/.exec(a);
+      if (!m) return { txt: a, unit: '' };
+      return { n: m[1], unit: m[2], txt: /^year/i.test(m[2]) ? m[1] : m[1] + ' ' + m[2].toLowerCase() };
+    }
+    var a = part(min), b = part(max);
+    if (a && b) return a.txt + ' to ' + b.txt;
+    if (a) return a.txt + ' and older';
+    if (b) return 'Up to ' + b.txt;
+    return 'Any age';
+  }
+  function sexLabel(s) {
+    return s === 'FEMALE' ? 'Female' : s === 'MALE' ? 'Male' : 'All';
+  }
+  function titleCase(s) {
+    return String(s || '').toLowerCase().replace(/_/g, ' ').replace(/^\w/, function (c) { return c.toUpperCase(); });
+  }
+
+  /* Accepts a ClinicalTrials.gov v2 study object (full, or the trimmed one from the fetch helper). */
+  function extractRaw(study) {
+    var ps = study.protocolSection || study;
+    var id = ps.identificationModule || {}, st = ps.statusModule || {}, sp = ps.sponsorCollaboratorsModule || {};
+    var ds = ps.designModule || {}, ar = ps.armsInterventionsModule || {}, el = ps.eligibilityModule || {};
+    var cl = ps.contactsLocationsModule || {}, di = ds.designInfo || {};
+    var siteCount = study.siteCount, countries = study.countries;
+    if (siteCount == null && cl.locations) {
+      siteCount = cl.locations.length;
+      var seen = {};
+      cl.locations.forEach(function (l) { if (l.country) seen[l.country] = 1; });
+      countries = Object.keys(seen).sort();
+    }
+    return {
+      nct: String(id.nctId || '').toUpperCase(),
+      briefTitle: id.briefTitle || '', officialTitle: id.officialTitle || '', acronym: id.acronym || '',
+      orgStudyId: (id.orgStudyIdInfo || {}).id || '',
+      sponsor: (sp.leadSponsor || {}).name || '',
+      collaborators: (sp.collaborators || []).map(function (c) { return c.name; }),
+      phases: ds.phases || [], studyType: ds.studyType || '',
+      allocation: di.allocation || '', masking: (di.maskingInfo || {}).masking || '',
+      model: di.interventionModel || '', purpose: di.primaryPurpose || '',
+      enrollment: (ds.enrollmentInfo || {}).count == null ? null : (ds.enrollmentInfo || {}).count,
+      enrollmentType: (ds.enrollmentInfo || {}).type || '',
+      overallStatus: st.overallStatus || '',
+      lastUpdate: (st.lastUpdatePostDateStruct || {}).date || '', verified: st.statusVerifiedDate || '',
+      conditions: (ps.conditionsModule || {}).conditions || [],
+      briefSummary: unesc((ps.descriptionModule || {}).briefSummary || ''),
+      arms: (ar.armGroups || []).map(function (a) { return { label: a.label || '', type: a.type || '', description: unesc(a.description || '') }; }),
+      interventions: (ar.interventions || []).map(function (i) { return { name: i.name || '', type: i.type || '', description: unesc(i.description || '') }; }),
+      criteriaText: unesc(el.eligibilityCriteria || ''),
+      sex: el.sex || '', minAge: el.minimumAge || '', maxAge: el.maximumAge || '',
+      healthy: el.healthyVolunteers === true ? true : el.healthyVolunteers === false ? false : null,
+      siteCount: siteCount == null ? null : siteCount, countries: countries || []
+    };
+  }
+
+  /* Split registry criteria text into numbered source criteria: I1.., E1.., or C1.. when not separated. */
+  function splitCriteria(text) {
+    var lines = unesc(text).split('\n');
+    var headRe = /^\s*[#*_\s]*(?:key\s+|main\s+|major\s+|principal\s+|general\s+)?(inclusion|exclusion)\s+criteria\b\s*[:\-–.]?\s*[*_]*\s*(.*)$/i;
+    var bulRe = /^(\s*)(?:[*\-•·▪◦●]|\(?\d{1,2}[.)]|\(?[a-z][.)])\s+(.*)$/;
+    var modes = { inc: [], exc: [], oth: [] }, mode = 'oth', sawHeader = false, blankBefore = true;
+    function push(kind, indent, txt) { modes[mode].push({ kind: kind, indent: indent, text: txt.trim(), blankBefore: blankBefore }); }
+    lines.forEach(function (ln) {
+      if (!ln.trim()) { blankBefore = true; return; }
+      var h = headRe.exec(ln);
+      if (h && h[2].length < 4) {
+        mode = /^inc/i.test(h[1]) ? 'inc' : 'exc'; sawHeader = true; blankBefore = true; return;
+      }
+      var b = bulRe.exec(ln);
+      if (b) push('bullet', b[1].length, b[2]);
+      else push('para', /^(\s*)/.exec(ln)[1].length, ln);
+      blankBefore = false;
+    });
+    function build(entries, prefix) {
+      var hasBullets = entries.some(function (e) { return e.kind === 'bullet'; });
+      var out = [], cur = null, curIndent = 0;
+      entries.forEach(function (e) {
+        if (e.kind === 'bullet') {
+          if (cur && e.indent >= curIndent + 2) { cur.text += '\n  - ' + e.text; return; }
+          cur = { text: e.text }; curIndent = e.indent; out.push(cur); return;
+        }
+        if (/:\s*$/.test(e.text) && (hasBullets || !e.blankBefore || true) && e.text.length < 220 && (hasBullets || !cur)) {
+          return; /* lead-in sentence such as "Participants must meet all of the following:" */
+        }
+        if (hasBullets) {
+          if (cur && !e.blankBefore) cur.text += ' ' + e.text;
+          else { cur = { text: e.text }; curIndent = e.indent; out.push(cur); }
+        } else {
+          if (cur && !e.blankBefore) cur.text += ' ' + e.text;
+          else { cur = { text: e.text }; out.push(cur); }
+        }
+      });
+      return out.filter(function (o) { return o.text.trim(); }).map(function (o, i) { return { id: prefix + (i + 1), text: o.text.trim() }; });
+    }
+    if (!sawHeader) return { inc: [], exc: [], oth: build(modes.oth, 'C'), separated: false };
+    return { inc: build(modes.inc, 'I'), exc: build(modes.exc, 'E'), oth: build(modes.oth, 'C'), separated: true };
+  }
+
+  /* ---------- AI prompt ---------- */
+
+  function buildPrompt(raw, crit) {
+    function list(arr) { return arr.map(function (c) { return c.id + ': ' + c.text; }).join('\n') || '(none listed)'; }
+    var data = {
+      nct: raw.nct, briefTitle: raw.briefTitle, officialTitle: raw.officialTitle, acronym: raw.acronym || null,
+      sponsor: raw.sponsor, phase: phaseLabel(raw.phases) || null, studyType: raw.studyType, overallStatus: raw.overallStatus,
+      conditions: raw.conditions, ageRange: raw.pasted ? null : ageLabel(raw.minAge, raw.maxAge), sex: raw.pasted ? null : sexLabel(raw.sex),
+      acceptsHealthyVolunteers: raw.healthy, enrollment: raw.enrollment, enrollmentType: raw.enrollmentType,
+      design: { allocation: raw.allocation, masking: raw.masking, model: raw.model, purpose: raw.purpose },
+      arms: raw.arms, interventions: raw.interventions, siteCount: raw.siteCount, countries: raw.countries,
+      briefSummary: (raw.briefSummary || '').slice(0, 2500)
+    };
+    return [
+      'You are preparing a one-page eligibility reference sheet for internal clinical-trial pre-screeners (staff who qualify leads by phone). They know common clinical terms. Restate the registry\'s inclusion and exclusion criteria accurately in plain, scannable language. Accuracy outranks brevity.',
+      '',
+      'RULES',
+      '1. Use ONLY the registry data below. Never add a criterion, number, drug or condition that is not in it. Never drop one.',
+      '2. Every numbered source criterion (I1, E1, C1 ...) must be covered by at least one item; list the ids an item covers in "src". A long source criterion may be split into several items. Merge two source criteria into one item only when they are closely related.',
+      '3. Keep every number, threshold, time window, scale name and drug name exactly as stated, and write numbers as digits. Plain comparisons are fine ("40 or less", "at least 8 weeks"). Do not turn an unclear statement into a clear one: if the source is vague, stay as vague and report it under "unclear".',
+      '4. Start each item with its key phrase in **double asterisks**. One sentence, occasionally two. Put qualifiers or sub-conditions of an item in "subs" (0 to 4 short strings).',
+      '5. Group items under short topic headings of 2 to 5 words (for example "Age & diagnosis", "Current antidepressant", "Psychiatric history", "Suicide risk", "Treatments & medications", "Physical health", "Pregnancy & donation", "Other"). 1 to 7 items per group. Put the groups most useful for a phone pre-screen first.',
+      '6. Age: if the age range is not already a source criterion, add it as the first inclusion item with "src": ["AGE"]. Skip this rule when ageRange is null.',
+      '7. Do not add an item about healthy volunteers; the page shows that elsewhere.',
+      '8. "unclear": only real problems a screener must know about: wording that is missing, truncated, self-contradictory, undefined (for example a "protocol-specified" list that is not named), or left to investigator judgement with no threshold. 0 to 4 entries, each {"label", "text"}. If the listing has 5 or fewer criteria in total, the first entry must say that the public listing is abbreviated, the full protocol will contain more criteria, and passing this page does not guarantee eligibility.',
+      '9. "key": plain one-sentence definitions of up to 5 rating scales or abbreviations used in the criteria that a screener may not know. Standard definitions only; omit any you are not sure of. Use [] when none are needed or when there are more than 20 source criteria.',
+      '10. "snapshot": 2 or 3 entries, labels chosen from "Design", "Treatment", "Size & locations", built only from the registry data.',
+      '11. "title": short display name of at most 60 characters, "<ACRONYM>: <drug> for <condition>" or "<drug or intervention> for <condition>". "subtitle": one sentence of at most 170 characters saying who the study is for and what participants receive. "condition": at most 32 characters, for a small fact tile.',
+      '12. If the source ids are C1, C2 ... the registry did not separate inclusion from exclusion: decide for each one.',
+      '',
+      'OUTPUT: reply with exactly one JSON object and nothing else, in this shape:',
+      '{"title":"...","subtitle":"...","condition":"...",',
+      ' "inclusion":[{"heading":"...","items":[{"text":"**Key phrase** rest of sentence.","subs":["..."],"src":["I1"]}]}],',
+      ' "exclusion":[{"heading":"...","items":[{"text":"...","subs":[],"src":["E1","E2"]}]}],',
+      ' "unclear":[{"label":"...","text":"..."}],',
+      ' "key":[{"label":"HAM-A","text":"..."}],',
+      ' "snapshot":[{"label":"Design","text":"..."}]}',
+      '',
+      'STYLE EXAMPLE (from a different study; copy the style, not the content):',
+      '{"heading":"Treatments & medications","items":[{"text":"**Currently taking** an MAOI, a tricyclic antidepressant, mirtazapine, trazodone, moclobemide, buspirone, an antipsychotic, or a mood stabilizer.","subs":["If taken for a different condition, it must be stopped at least **14 days or 5 half-lives (whichever is longer)** before Day 1."],"src":["E7"]},{"text":"**Ketamine or S-ketamine** treatment within **6 months** before Screening.","subs":[],"src":["E9"]}]}',
+      '',
+      'REGISTRY DATA',
+      JSON.stringify(data),
+      '',
+      'INCLUSION CRITERIA (numbered by us)',
+      list(crit.inc),
+      '',
+      'EXCLUSION CRITERIA (numbered by us)',
+      list(crit.exc),
+      crit.oth.length ? '\nCRITERIA NOT SEPARATED BY THE REGISTRY (numbered by us)\n' + list(crit.oth) : '',
+      '',
+      'ORIGINAL CRITERIA TEXT, for context',
+      raw.criteriaText.slice(0, 60000)
+    ].join('\n');
+  }
+
+  /* ---------- page model ---------- */
+
+  var uidN = 0;
+  function uid() { uidN += 1; return 's' + Date.now().toString(36) + uidN.toString(36); }
+  function str(v) { return v == null ? '' : String(v); }
+
+  function cleanGroups(groups) {
+    return (Array.isArray(groups) ? groups : []).map(function (g) {
+      return {
+        heading: str(g && g.heading),
+        items: (Array.isArray(g && g.items) ? g.items : []).map(function (it) {
+          return {
+            text: str(it && it.text),
+            subs: (Array.isArray(it && it.subs) ? it.subs : []).map(str).filter(function (s) { return s.trim(); }),
+            src: (Array.isArray(it && it.src) ? it.src : []).map(function (s) { return str(s).toUpperCase().trim(); }).filter(Boolean)
+          };
+        }).filter(function (it) { return it.text.trim(); })
+      };
+    }).filter(function (g) { return g.items.length; });
+  }
+  function rowsFrom(arr) {
+    return (Array.isArray(arr) ? arr : []).map(function (r) {
+      var label = str(r && r.label).trim().replace(/:$/, ''), text = str(r && r.text).trim();
+      return { text: label ? '**' + label + ':** ' + text : text };
+    }).filter(function (r) { return r.text.trim(); });
+  }
+
+  function defaultFooter(raw, crit, allCovered) {
+    var n = crit.inc.length + crit.oth.length, m = crit.exc.length;
+    var dates = [];
+    if (raw.lastUpdate) dates.push('last update posted ' + raw.lastUpdate);
+    if (raw.verified) dates.push('last verified ' + raw.verified);
+    var s = raw.pasted ? '**Source:** registry text pasted by hand for ' + raw.nct + '. ' : '**Source:** ClinicalTrials.gov record ' + raw.nct + (dates.length ? ' (' + dates.join('; ') + ')' : '') + '. ';
+    if (allCovered && crit.separated) s += 'All ' + n + ' inclusion and ' + m + ' exclusion criteria in the listing are represented above, regrouped by topic. ';
+    else if (allCovered) s += 'All ' + n + ' criteria in the listing are represented above, regrouped by topic. ';
+    s += 'This is a plain-language summary for quick reference, not the protocol: the registry text governs, the full protocol may contain criteria not in the public listing, and the site Investigator decides final eligibility.';
+    return s;
+  }
+
+  function baseFacts(raw, condition) {
+    return [
+      { k: 'Age', v: raw.pasted ? 'See criteria' : ageLabel(raw.minAge, raw.maxAge) },
+      { k: 'Sex', v: raw.pasted ? 'See criteria' : sexLabel(raw.sex) },
+      { k: 'Healthy volunteers', v: raw.healthy === true ? 'Yes' : raw.healthy === false ? 'No' : 'Not stated' },
+      { k: 'Condition', v: condition || (raw.conditions[0] || '') },
+      { k: 'Sponsor', v: raw.sponsor }
+    ];
+  }
+  function idLine(raw) {
+    return [raw.nct, raw.orgStudyId ? 'Protocol ' + raw.orgStudyId : '', phaseLabel(raw.phases)].filter(Boolean).join('  ·  ');
+  }
+
+  function draftToPage(raw, crit, d) {
+    d = d || {};
+    var page = {
+      kicker: 'ELIGIBILITY AT A GLANCE',
+      idLine: idLine(raw),
+      title: str(d.title).trim() || (raw.acronym ? raw.acronym + ': ' : '') + (raw.briefTitle || raw.nct),
+      subtitle: str(d.subtitle).trim(),
+      facts: baseFacts(raw, str(d.condition).trim()),
+      sections: [
+        { id: uid(), kind: 'criteria', tone: 'inc', title: 'INCLUSION', tag: 'Must meet ALL of these', hidden: false, colBreak: false, groups: cleanGroups(d.inclusion) },
+        { id: uid(), kind: 'criteria', tone: 'exc', title: 'EXCLUSION', tag: 'ANY one of these rules a person out', hidden: false, colBreak: false, groups: cleanGroups(d.exclusion) },
+        { id: uid(), kind: 'box', tone: 'warn', title: 'WHERE THE REGISTRY WORDING IS UNCLEAR', hidden: false, colBreak: false, rows: rowsFrom(d.unclear) },
+        { id: uid(), kind: 'box', tone: 'plain', title: 'PLAIN-LANGUAGE KEY', hidden: false, colBreak: false, rows: rowsFrom(d.key) },
+        { id: uid(), kind: 'box', tone: 'plain', title: 'STUDY SNAPSHOT', hidden: false, colBreak: false, rows: rowsFrom(d.snapshot) },
+        { id: uid(), kind: 'box', tone: 'plain', title: 'MY NOTES', hidden: false, colBreak: false, rows: [{ text: '' }], mine: true }
+      ],
+      footer: ''
+    };
+    var chk = runChecks({ raw: raw, page: page }, crit);
+    page.footer = defaultFooter(raw, crit, chk.missing.length === 0);
+    return page;
+  }
+
+  /* Registry wording, unedited. plain=true is the normal mode of the standalone (no AI) app. */
+  function firstSentence(t, max) {
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    var m = /^(.{20,}?[.!?])(\s|$)/.exec(t), out = m ? m[1] : t;
+    if (out.length > max) out = out.slice(0, max).replace(/\s+\S*$/, '') + '…';
+    return out;
+  }
+  function autoSnapshot(raw) {
+    var out = [], d = [];
+    if (raw.allocation && raw.allocation !== 'NA') d.push(titleCase(raw.allocation));
+    if (raw.masking) d.push(raw.masking === 'NONE' ? 'open label' : titleCase(raw.masking) + '-blind');
+    if (raw.model) d.push(titleCase(raw.model).toLowerCase() + ' assignment');
+    var arms = (raw.arms || []).map(function (a) { return a.label; }).filter(Boolean);
+    var design = d.join(', ');
+    if (arms.length) design += (design ? '; ' : '') + arms.length + (arms.length === 1 ? ' group (' : ' groups (') + arms.join(', ') + ')';
+    if (design) out.push({ label: 'Design', text: design + '.' });
+    var size = [];
+    if (raw.enrollment != null) size.push(raw.enrollment + ' participants' + (raw.enrollmentType === 'ESTIMATED' ? ' (estimated)' : ''));
+    if (raw.siteCount) size.push(raw.siteCount + (raw.siteCount === 1 ? ' site' : ' sites') + ((raw.countries || []).length ? ' in ' + raw.countries.slice(0, 6).join(', ') + (raw.countries.length > 6 ? ' and ' + (raw.countries.length - 6) + ' more' : '') : ''));
+    if (size.length) out.push({ label: 'Size & locations', text: size.join('; ') + '.' });
+    return out;
+  }
+  function verbatimPage(raw, crit, plain) {
+    function grp(arr) {
+      return arr.length ? [{ heading: '', items: arr.map(function (c) {
+        var parts = c.text.split(/\n\s+-\s+/);
+        return { text: parts[0], subs: parts.slice(1), src: [c.id] };
+      }) }] : [];
+    }
+    var d = {
+      title: '', subtitle: plain ? firstSentence(raw.briefSummary, 190) : (raw.briefTitle || '').slice(0, 170), condition: (raw.conditions[0] || '').slice(0, 32),
+      inclusion: grp(crit.inc.concat(crit.oth)), exclusion: grp(crit.exc),
+      unclear: plain ? [] : [{ label: 'Unedited', text: 'These are the registry\'s own words, not yet rewritten into plain language.' }],
+      key: [], snapshot: plain ? autoSnapshot(raw) : []
+    };
+    if (!raw.pasted && !crit.inc.concat(crit.oth).some(function (c) { return /\bage/i.test(c.text); })) {
+      d.inclusion.unshift({ heading: '', items: [{ text: '**Age ' + ageLabel(raw.minAge, raw.maxAge) + '.**', subs: [], src: ['AGE'] }] });
+    }
+    var page = draftToPage(raw, crit, d);
+    if (plain) page.footer = page.footer.replace('regrouped by topic. This is a plain-language summary for quick reference, not the protocol:', 'in the registry\'s own wording unless edited. This is a quick reference, not the protocol:').replace('This is a plain-language summary for quick reference, not the protocol:', 'This is a quick reference, not the protocol:');
+    return page;
+  }
+
+  /* ---------- checks ---------- */
+
+  var NUM_RE = /(?<![A-Za-z0-9\/^.,])\d+(?:[.,]\d+)*(?![.,]?\d)(?!-[A-Za-z])/g;
+  function numTokens(s) {
+    var out = {}, m, t = String(s || '');
+    NUM_RE.lastIndex = 0;
+    while ((m = NUM_RE.exec(t))) {
+      var tok = m[0].replace(/[.,]$/, '');
+      if (/^\d{1,3}(,\d{3})+$/.test(tok)) tok = tok.replace(/,/g, '');
+      out[tok] = 1;
+    }
+    return Object.keys(out);
+  }
+  function runChecks(doc, critIn) {
+    var raw = doc.raw, page = doc.page;
+    var res = { ready: !!(raw && raw.criteriaText != null), incTotal: 0, incCovered: 0, excTotal: 0, excCovered: 0, othTotal: 0, othCovered: 0, missing: [], numbers: [], unmapped: 0 };
+    if (!res.ready) return res;
+    var crit = critIn || splitCriteria(raw.criteriaText);
+    var cover = {};
+    (page.sections || []).forEach(function (sec) {
+      if (sec.kind !== 'criteria') return;
+      (sec.groups || []).forEach(function (g) {
+        (g.items || []).forEach(function (it) {
+          var txt = [g.heading || '', it.text].concat(it.subs || []).join(' ');
+          if (!it.src || !it.src.length) { if (String(it.text || '').trim()) res.unmapped += 1; return; }
+          it.src.forEach(function (id) { cover[id] = (cover[id] || '') + ' ' + txt; });
+        });
+      });
+    });
+    function tally(arr, kind) {
+      arr.forEach(function (c) {
+        res[kind + 'Total'] += 1;
+        if (cover[c.id] == null) { res.missing.push({ id: c.id, text: c.text }); return; }
+        res[kind + 'Covered'] += 1;
+        var sum = cover[c.id].replace(/(\d),(\d{3})/g, '$1$2');
+        numTokens(c.text).forEach(function (tok) {
+          var re = new RegExp('(?<![\\d.])' + tok.replace(/[.]/g, '\\.') + '(?![\\d])');
+          if (!re.test(sum)) res.numbers.push({ id: c.id, tok: tok, text: c.text });
+        });
+      });
+    }
+    tally(crit.inc, 'inc'); tally(crit.exc, 'exc'); tally(crit.oth, 'oth');
+    res.ok = res.missing.length === 0 && res.numbers.length === 0;
+    return res;
+  }
+
+  /* ---------- rich text ---------- */
+
+  function parseRich(s) {
+    var out = [], pending = false, last = 0, m;
+    var re = /\*\*(?=\S)([^*]+?)\*\*|\*(?=\S)([^*\n]+?)\*/g;
+    s = String(s == null ? '' : s).replace(/\s*\n\s*/g, ' ');
+    function push(txt, f) {
+      if (!txt) return;
+      txt.split(/(\s+)/).forEach(function (p) {
+        if (p === '') return;
+        if (/^\s+$/.test(p)) { pending = true; return; }
+        out.push({ t: p, f: f, sp: pending }); pending = false;
+      });
+    }
+    while ((m = re.exec(s))) {
+      push(s.slice(last, m.index), 'n');
+      if (m[1] != null) push(m[1], 'b'); else push(m[2], 'i');
+      last = re.lastIndex;
+    }
+    push(s.slice(last), 'n');
+    if (out.length) out[0].sp = false;
+    return out;
+  }
+
+  function wrap(tokens, width, size, meas) {
+    var spW = meas(' ', 'n') * size, atoms = [], lines = [], line = [], lw = 0;
+    tokens.forEach(function (tk) {
+      var w = meas(tk.t, tk.f) * size;
+      if (tk.sp || !atoms.length) atoms.push({ parts: [{ t: tk.t, f: tk.f, w: w }], w: w });
+      else { var a = atoms[atoms.length - 1]; a.parts.push({ t: tk.t, f: tk.f, w: w }); a.w += w; }
+    });
+    atoms.forEach(function (a) {
+      var add = (line.length ? spW : 0) + a.w;
+      if (line.length && lw + add > width + 0.01) { lines.push(line); line = []; lw = 0; add = a.w; }
+      lw += add; line.push(a);
+    });
+    if (line.length) lines.push(line);
+    return lines.map(function (ln) {
+      var runs = [], x = 0, cur = null;
+      ln.forEach(function (a, i) {
+        if (i) x += spW;
+        a.parts.forEach(function (p, j) {
+          if (cur && cur.f === p.f) { cur.s += (j === 0 ? ' ' : '') + p.t; }
+          else { cur = { s: p.t, f: p.f, x: x }; runs.push(cur); }
+          x += p.w;
+        });
+      });
+      return { runs: runs, w: x };
+    });
+  }
+
+  function para(text, o, meas) {
+    var toks = parseRich(text);
+    if (o.allBold) toks.forEach(function (t) { t.f = 'b'; });
+    var lines = wrap(toks, o.w - (o.indent || 0), o.size, meas);
+    var ops = [], base = (o.lead - (ASC + DESC) * o.size) / 2 + ASC * o.size;
+    lines.forEach(function (ln, i) {
+      var y = i * o.lead + base;
+      if (i === 0 && o.bullet) ops.push({ t: 'text', x: o.bulletX || 0, y: y, s: o.bullet, f: 'n', z: o.size, c: o.color });
+      ln.runs.forEach(function (r) { ops.push({ t: 'text', x: (o.indent || 0) + r.x, y: y, s: r.s, f: r.f, z: o.size, c: o.color }); });
+    });
+    return { h: lines.length * o.lead, ops: ops, n: lines.length, w: lines.reduce(function (m, l) { return Math.max(m, l.w); }, 0) };
+  }
+  function shift(ops, dx, dy) {
+    return ops.map(function (op) {
+      var o = {}; for (var k in op) o[k] = op[k];
+      if (o.t === 'line') { o.x1 += dx; o.x2 += dx; o.y1 += dy; o.y2 += dy; } else { o.x += dx; o.y += dy; }
+      return o;
+    });
+  }
+
+  /* ---------- layout ---------- */
+
+  function toneOf(sec) {
+    if (sec.kind === 'meds' && !sec.tone) return { fg: C.inc, bg: C.incBg };
+    if (sec.kind === 'box') return sec.tone === 'warn' ? { fg: C.warn, bg: C.warnBg } : { fg: C.mute, bg: C.plainBg };
+    if (sec.tone === 'inc') return { fg: C.inc, bg: C.incBg };
+    if (sec.tone === 'exc') return { fg: C.exc, bg: C.excBg };
+    return { fg: C.neu, bg: C.neuBg };
+  }
+
+  function banner(sec, s, meas, cont) {
+    var tn = toneOf(sec), z = 11.5 * s, zt = 8.6 * s, padT = 6 * s, padB = 7 * s;
+    var h = padT + z * 1.12 + padB, base = padT + z * 0.93;
+    var title = str(sec.title).trim() || 'SECTION', tw = meas(title, 'b') * z;
+    while (tw > COLW - 16 && z > 7) { z -= 0.5; tw = meas(title, 'b') * z; }
+    var ops = [
+      { t: 'rect', x: 0, y: 0, w: COLW, h: h, c: tn.bg },
+      { t: 'rect', x: 0, y: 0, w: 3, h: h, c: tn.fg },
+      { t: 'text', x: 9, y: base, s: title, f: 'b', z: z, c: tn.fg }
+    ];
+    var tag = cont ? 'continued' : str(sec.tag).trim();
+    if (tag && 9 + tw + 7 + meas(tag, 'n') * zt <= COLW - 6) ops.push({ t: 'text', x: 9 + tw + 7, y: base, s: tag, f: 'n', z: zt, c: C.mute });
+    return { h: h, ops: ops, type: 'banner', cont: !!cont, sec: sec };
+  }
+
+  function medsBlocks(sec, s, meas, blocks) {
+    var body = BASE_BODY * s, tn = toneOf(sec);
+    var rows = (sec.rows || []).filter(function (r) { return str(r.drug).trim(); });
+    if (!rows.length) return;
+    var cols = sec.cols || [];
+    var two = str(cols[2]).trim() !== '' || rows.some(function (r) { return str(r.d2).trim(); });
+    var wDrug = two ? COLW * 0.46 : COLW * 0.6, wD = two ? COLW * 0.27 : COLW * 0.4;
+    var xs = [0, wDrug, wDrug + wD], ws = [wDrug, wD, wD], padX = 4 * s, padY = 2.7 * s, mz = body * 0.94, hz = body * 0.72;
+    var b = banner(sec, s, meas, false); b.sb = 12 * s; b.keep = true; b.first = true; blocks.push(b);
+    if (sec.showRule !== false && str(sec.rule).trim()) {
+      var rp = para(sec.rule, { w: COLW - 14 * s, size: body * 0.92, lead: body * 0.92 * 1.3, color: C.ink }, meas);
+      var rh = rp.h + 9 * s;
+      blocks.push({ h: rh, ops: [{ t: 'rect', x: 0, y: 0, w: COLW, h: rh, c: C.warnBg }].concat(shift(rp.ops, 7 * s, 4.5 * s)), sb: 5 * s, keep: true, sec: sec, type: 'rule' });
+    }
+    function head() {
+      var labels = [str(cols[0]).trim() || 'Drug (brand)', str(cols[1]).trim() || 'Dose', two ? str(cols[2]).trim() : ''];
+      var hh = hz * 1.3 + 2 * padY, ops = [];
+      labels.forEach(function (l, i) {
+        if (!l || (i === 2 && !two)) return;
+        ops.push({ t: 'text', x: xs[i] + padX, y: padY + hz * 1.05, s: l.toUpperCase(), f: 'b', z: hz, c: C.mute });
+      });
+      ops.push({ t: 'line', x1: 0, y1: hh, x2: COLW, y2: hh, c: C.ink, lw: 0.9 });
+      return { h: hh, ops: ops, sb: 5 * s, keep: true, sec: sec, type: 'mhead' };
+    }
+    blocks.push(head());
+    rows.forEach(function (r, i) {
+      var cells = ['**' + str(r.drug).trim() + '**' + (str(r.brand).trim() ? ' (' + str(r.brand).trim() + ')' : ''), str(r.d1), two ? str(r.d2) : ''];
+      var ps = cells.map(function (c, k) { return (k === 2 && !two) ? { h: 0, ops: [] } : para(c, { w: ws[k] - 2 * padX, size: mz, lead: mz * 1.24, color: C.ink }, meas); });
+      var rh = Math.max(ps[0].h, ps[1].h, ps[2].h) + 2 * padY, ops = [];
+      if (i % 2) ops.push({ t: 'rect', x: 0, y: 0, w: COLW, h: rh, c: '#f6f7f9' });
+      ps.forEach(function (pp, k) { ops = ops.concat(shift(pp.ops, xs[k] + padX, padY)); });
+      ops.push({ t: 'line', x1: 0, y1: rh, x2: COLW, y2: rh, c: C.rule, lw: 0.5 });
+      blocks.push({ h: rh, ops: ops, sb: 0, keep: i === rows.length - 2, sec: sec, type: 'mrow', hdr: head });
+    });
+    if (str(sec.footnote).trim()) {
+      var fz = body * 0.84, fp = para(sec.footnote, { w: COLW, size: fz, lead: fz * 1.3, color: C.mute }, meas);
+      blocks.push({ h: fp.h, ops: fp.ops, sb: 5 * s, keep: false, sec: sec, type: 'mfoot' });
+    }
+  }
+
+  function buildBlocks(page, s, meas, pageNo) {
+    var blocks = [], body = BASE_BODY * s;
+    (page.sections || []).forEach(function (sec) {
+      if (sec.hidden) return;
+      if (((sec.page === 2) ? 2 : 1) !== (pageNo || 1)) return;
+      if (sec.kind === 'meds') { medsBlocks(sec, s, meas, blocks); return; }
+      var tn = toneOf(sec);
+      if (sec.kind === 'criteria') {
+        var groups = (sec.groups || []).map(function (g) {
+          return { heading: str(g.heading).trim(), items: (g.items || []).filter(function (it) { return str(it.text).trim(); }) };
+        }).filter(function (g) { return g.items.length; });
+        if (!groups.length) return;
+        var b = banner(sec, s, meas, false); b.sb = 12 * s; b.keep = true; b.first = true; blocks.push(b);
+        groups.forEach(function (g, gi) {
+          if (g.heading) {
+            var hp = para(g.heading.toUpperCase(), { w: COLW, size: body * 0.94, lead: body * 0.94 * 1.22, color: tn.fg, allBold: true }, meas);
+            blocks.push({ h: hp.h + 3 * s, ops: hp.ops, sb: gi === 0 ? 5.5 * s : 7.5 * s, keep: true, sec: sec, type: 'head' });
+          }
+          g.items.forEach(function (it, ii) {
+            var subs = (it.subs || []).filter(function (x) { return str(x).trim(); });
+            var p = para(it.text, { w: COLW, size: body, lead: body * 1.28, indent: 11 * s, bullet: '•', color: C.ink }, meas);
+            blocks.push({ h: p.h + (subs.length ? body * 0.16 : body * 0.34), ops: p.ops, sb: (!g.heading && ii === 0) ? (gi === 0 ? 5.5 * s : 7 * s) : 0, keep: subs.length > 0, sec: sec, type: 'item' });
+            subs.forEach(function (sub, si) {
+              var z = body * 0.94;
+              var sp = para(sub, { w: COLW, size: z, lead: z * 1.28, indent: 22 * s, bulletX: 12 * s, bullet: '–', color: C.ink }, meas);
+              blocks.push({ h: sp.h + (si === subs.length - 1 ? body * 0.34 : body * 0.14), ops: sp.ops, sb: 0, keep: false, sec: sec, type: 'sub' });
+            });
+            /* no widows: the second-to-last criterion of a group stays with the last one */
+            if (ii === g.items.length - 2) blocks[blocks.length - 1].keep = true;
+          });
+        });
+      } else {
+        var rows = (sec.rows || []).filter(function (r) { return str(r.text).trim(); });
+        if (!rows.length) return;
+        var pad = 8 * s, z = body * 0.9, y = pad, ops = [null];
+        var title = str(sec.title).trim();
+        if (title) {
+          var tp = para(title, { w: COLW - 2 * pad - 2, size: body * 0.88, lead: body * 0.88 * 1.25, color: tn.fg, allBold: true }, meas);
+          ops = ops.concat(shift(tp.ops, pad + 1, y)); y += tp.h + 3.5 * s;
+        }
+        rows.forEach(function (r, i) {
+          var rp = para(r.text, { w: COLW - 2 * pad - 2, size: z, lead: z * 1.3, color: C.ink }, meas);
+          ops = ops.concat(shift(rp.ops, pad + 1, y)); y += rp.h + (i === rows.length - 1 ? 0 : 3.2 * s);
+        });
+        y += pad;
+        ops[0] = { t: 'rect', x: 0, y: 0, w: COLW, h: y, c: tn.bg };
+        blocks.push({ h: y, ops: ops, sb: 12 * s, keep: false, sec: sec, type: 'box', first: true });
+      }
+    });
+    return blocks;
+  }
+
+  function place(blocks, colH, s, meas) {
+    var cols = [[]], c = 0, y = 0, afterCont = false;
+    function newCol() { cols.push([]); c += 1; y = 0; afterCont = false; }
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (b.first && b.sec.colBreak && y > 0 && c % 2 === 0) newCol();
+      var need = b.h, j = i, hops = 0;
+      while (blocks[j].keep && j + 1 < blocks.length && blocks[j + 1].sec === blocks[j].sec && hops < 3) { need += blocks[j + 1].sb + blocks[j + 1].h; j += 1; hops += 1; }
+      var sb = y > 0 ? (afterCont ? (b.type === 'head' ? 5.5 * s : 4 * s) : b.sb) : 0;
+      if (y > 0 && y + sb + need > colH + 0.01) {
+        newCol();
+        if ((b.sec.kind === 'criteria' || b.sec.kind === 'meds') && b.type !== 'banner') {
+          var cb = banner(b.sec, s, meas, true);
+          cols[c].push({ b: cb, y: 0 }); y = cb.h; afterCont = true;
+          if (b.type === 'mrow' && b.hdr) { var hb = b.hdr(); cols[c].push({ b: hb, y: y + 5 * s }); y += 5 * s + hb.h; }
+        }
+        sb = y > 0 ? (b.type === 'head' ? 5.5 * s : b.type === 'mrow' ? 0 : 4 * s) : 0;
+      }
+      cols[c].push({ b: b, y: y + sb }); y = y + sb + b.h; afterCont = false;
+    }
+    var used = cols.map(function (col) { return col.length ? col[col.length - 1].y + col[col.length - 1].b.h : 0; });
+    return { cols: cols, used: used };
+  }
+
+  var DEFAULT_FOOTER2 = '**Source:** sponsor protocol and sponsor clarifications, entered by hand. Not from ClinicalTrials.gov. Quick reference only: the protocol governs and the site Investigator decides final eligibility.';
+  function chrome(page, meas, pageNo, label) {
+    var ops = [], W = PW - 2 * M, top = M, p2 = pageNo === 2;
+    ops.push({ t: 'text', x: M, y: top + 6, s: p2 ? str(page.kicker2 || 'MEDICATIONS AT A GLANCE') : str(page.kicker || 'ELIGIBILITY AT A GLANCE'), f: 'b', z: 7.5, c: C.mute });
+    var idl = (str(page.idLine).trim() + (label || '')).trim();
+    if (idl) ops.push({ t: 'text', x: PW - M - meas(idl, 'b') * 7.5, y: top + 6, s: idl, f: 'b', z: 7.5, c: C.mute });
+    var title = str(page.title).trim() || 'Untitled study', tz = 17;
+    while (meas(title, 'b') * tz > W && tz > 12.5) tz -= 0.5;
+    var tp = para(title, { w: W, size: tz, lead: tz * 1.14, color: C.ink, allBold: true }, meas);
+    ops = ops.concat(shift(tp.ops, M, top + 12));
+    var y = top + 12 + tp.h + 1.5;
+    var sub = p2 ? str(page.subtitle2).trim() : str(page.subtitle).trim();
+    if (sub) {
+      var sp = para(sub, { w: W, size: 8.6, lead: 11, color: C.mute }, meas);
+      ops = ops.concat(shift(sp.ops, M, y)); y += sp.h;
+    }
+    y += 7;
+    var facts = p2 ? [] : (page.facts || []).filter(function (f) { return str(f.k).trim() || str(f.v).trim(); }).slice(0, 6);
+    if (facts.length) {
+      var lz = 6.3, vz = 9.2, avail = W - 20, minGap = 14;
+      var ws = function () { return facts.map(function (f) { return Math.max(meas(str(f.k).toUpperCase(), 'b') * lz, meas(str(f.v), 'b') * vz); }); };
+      var w = ws(), total = w.reduce(function (a, b) { return a + b; }, 0);
+      while (total + (facts.length - 1) * minGap > avail && vz > 6.6) { vz -= 0.2; w = ws(); total = w.reduce(function (a, b) { return a + b; }, 0); }
+      var gap = facts.length > 1 ? Math.min(64, Math.max(6, (avail - total) / (facts.length - 1))) : 0;
+      ops.push({ t: 'rect', x: M, y: y, w: W, h: 28, c: C.strip, r: 3 });
+      var x = M + 10;
+      facts.forEach(function (f, i) {
+        ops.push({ t: 'text', x: x, y: y + 10, s: str(f.k).toUpperCase(), f: 'b', z: lz, c: C.mute });
+        ops.push({ t: 'text', x: x, y: y + 21.5, s: str(f.v), f: 'b', z: vz, c: C.ink });
+        x += w[i] + gap;
+      });
+      y += 28;
+    }
+    var bodyTop = y + 16, bodyBottom = PH - M;
+    var foot = p2 ? (page.footer2 == null ? DEFAULT_FOOTER2 : str(page.footer2).trim()) : str(page.footer).trim();
+    if (foot) {
+      var fp = para(foot, { w: W, size: 6.9, lead: 8.5, color: C.mute }, meas);
+      var fy = PH - M - fp.h + 2;
+      ops = ops.concat(shift(fp.ops, M, fy));
+      ops.push({ t: 'line', x1: M, y1: fy - 4.5, x2: PW - M, y2: fy - 4.5, c: C.rule, lw: 0.6 });
+      bodyBottom = fy - 4.5 - 12;
+    }
+    return { ops: ops, bodyTop: bodyTop, bodyBottom: bodyBottom };
+  }
+
+  function layoutOne(page, meas, pageNo, label) {
+    var ch = chrome(page, meas, pageNo, label), colH = ch.bodyBottom - ch.bodyTop;
+    var best = null, s, bl, p;
+    for (s = 1; s >= MIN_SCALE - 0.001; s -= 0.01) {
+      bl = buildBlocks(page, s, meas, pageNo); p = place(bl, colH, s, meas);
+      if (p.cols.length <= 2) { best = { bl: bl, p: p, s: s }; break; }
+    }
+    if (best) {
+      var lo = 0, hi = colH;
+      for (var k = 0; k < 16; k++) {
+        var mid = (lo + hi) / 2; p = place(best.bl, mid, best.s, meas);
+        if (p.cols.length <= 2 && Math.max.apply(null, p.used) <= colH) hi = mid; else lo = mid;
+      }
+      p = place(best.bl, hi, best.s, meas);
+      if (p.cols.length <= 2 && Math.max.apply(null, p.used) <= colH) best.p = p;
+    } else {
+      s = MIN_SCALE; bl = buildBlocks(page, s, meas, pageNo); best = { bl: bl, p: place(bl, colH, s, meas), s: s };
+    }
+    var pages = [], nPages = Math.max(1, Math.ceil(best.p.cols.length / 2));
+    for (var pi = 0; pi < nPages; pi++) {
+      var ops = ch.ops.slice();
+      for (var ci = pi * 2; ci < Math.min(best.p.cols.length, pi * 2 + 2); ci++) {
+        var x0 = M + (ci % 2) * (COLW + GUT);
+        best.p.cols[ci].forEach(function (pl) { ops = ops.concat(shift(pl.b.ops, x0, ch.bodyTop + pl.y)); });
+      }
+      pages.push(ops);
+    }
+    return { pages: pages, scale: best.s, clipped: Math.max.apply(null, best.p.used) > colH + 0.5, empty: best.bl.length === 0 };
+  }
+  function hasPage2(page, meas) { return buildBlocks(page, 1, meas, 2).length > 0; }
+  function layout(page, meas) {
+    var two = hasPage2(page, meas);
+    var parts = [layoutOne(page, meas, 1, two ? '  ·  Page 1 of 2' : '')];
+    if (two) parts.push(layoutOne(page, meas, 2, '  ·  Page 2 of 2'));
+    var pages = [];
+    parts.forEach(function (r) { pages = pages.concat(r.pages); });
+    var pts = parts.map(function (r) { return Math.round(BASE_BODY * r.scale * 10) / 10; });
+    return {
+      pages: pages, pageCount: pages.length, logical: parts.length, overflow: pages.length > parts.length,
+      scale: parts[0].scale, bodyPt: pts[0], bodyPts: pts,
+      clipped: parts.some(function (r) { return r.clipped; }), empty: parts[0].empty
+    };
+  }
+
+  function medsPreset() {
+    return [
+      { id: uid(), kind: 'meds', tone: 'inc', page: 2, title: 'PERMITTED MEDICATIONS', tag: 'Must be on ONE of these, at target dose', hidden: false, colBreak: false,
+        showRule: true, rule: '**Not on this list = DNQ.** Below the target dose, or on it for less than **4 weeks** = DNQ.',
+        cols: ['Drug (brand)', 'Adult, mg/day', 'Over 65, mg/day'], rows: [{ drug: '', brand: '', d1: '', d2: '' }], footnote: '' },
+      { id: uid(), kind: 'criteria', tone: 'exc', page: 2, title: 'EXCLUDED MEDICATIONS', tag: 'Currently taking ANY = DNQ', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] },
+      { id: uid(), kind: 'criteria', tone: 'neutral', page: 2, title: 'OTHER PERMITTED MEDICATIONS', tag: 'Allowed alongside the study', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] }
+    ];
+  }
+
+  /* ---------- rendering ---------- */
+
+  var FONT = 'Lib';
+  function registerFonts(doc, b64) {
+    doc.addFileToVFS('Lib-n.ttf', b64.n); doc.addFont('Lib-n.ttf', FONT, 'normal');
+    doc.addFileToVFS('Lib-b.ttf', b64.b); doc.addFont('Lib-b.ttf', FONT, 'bold');
+    doc.addFileToVFS('Lib-i.ttf', b64.i); doc.addFont('Lib-i.ttf', FONT, 'italic');
+  }
+  function makeMeasurer(doc) {
+    var cache = { n: {}, b: {}, i: {} }, names = { n: 'normal', b: 'bold', i: 'italic' };
+    return function (s, f) {
+      var c = cache[f] || cache.n, v = c[s];
+      if (v == null) { doc.setFont(FONT, names[f] || 'normal'); doc.setFontSize(100); v = doc.getTextWidth(s) / 100; c[s] = v; }
+      return v;
+    };
+  }
+  function renderPdf(doc, res) {
+    var names = { n: 'normal', b: 'bold', i: 'italic' };
+    res.pages.forEach(function (ops, pi) {
+      if (pi) doc.addPage('letter', 'portrait');
+      ops.forEach(function (op) {
+        if (op.t === 'text') {
+          doc.setFont(FONT, names[op.f] || 'normal'); doc.setFontSize(op.z); doc.setTextColor(op.c); doc.text(op.s, op.x, op.y);
+        } else if (op.t === 'rect') {
+          doc.setFillColor(op.c);
+          if (op.r) doc.roundedRect(op.x, op.y, op.w, op.h, op.r, op.r, 'F'); else doc.rect(op.x, op.y, op.w, op.h, 'F');
+        } else if (op.t === 'line') {
+          doc.setDrawColor(op.c); doc.setLineWidth(op.lw || 0.5); doc.line(op.x1, op.y1, op.x2, op.y2);
+        }
+      });
+    });
+    return doc;
+  }
+  function renderCanvas(ctx, ops, k, family) {
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.fillStyle = C.paper; ctx.fillRect(0, 0, PW, PH);
+    ctx.textBaseline = 'alphabetic';
+    try { ctx.fontKerning = 'none'; } catch (e) { /* older browsers */ }
+    ops.forEach(function (op) {
+      if (op.t === 'text') {
+        ctx.font = (op.f === 'i' ? 'italic ' : '') + (op.f === 'b' ? 'bold ' : '') + op.z + 'px "' + family + '", Arial, sans-serif';
+        ctx.fillStyle = op.c; ctx.fillText(op.s, op.x, op.y);
+      } else if (op.t === 'rect') {
+        ctx.fillStyle = op.c;
+        if (op.r && ctx.roundRect) { ctx.beginPath(); ctx.roundRect(op.x, op.y, op.w, op.h, op.r); ctx.fill(); } else ctx.fillRect(op.x, op.y, op.w, op.h);
+      } else if (op.t === 'line') {
+        ctx.strokeStyle = op.c; ctx.lineWidth = op.lw || 0.5; ctx.beginPath(); ctx.moveTo(op.x1, op.y1); ctx.lineTo(op.x2, op.y2); ctx.stroke();
+      }
+    });
+  }
+
+  root.NCTE = {
+    PW: PW, PH: PH, C: C,
+    unesc: unesc, phaseLabel: phaseLabel, ageLabel: ageLabel, sexLabel: sexLabel, titleCase: titleCase,
+    extractRaw: extractRaw, splitCriteria: splitCriteria, buildPrompt: buildPrompt,
+    draftToPage: draftToPage, verbatimPage: verbatimPage, defaultFooter: defaultFooter, baseFacts: baseFacts, idLine: idLine,
+    runChecks: runChecks, numTokens: numTokens, parseRich: parseRich, uid: uid, medsPreset: medsPreset, DEFAULT_FOOTER2: DEFAULT_FOOTER2,
+    layout: layout, registerFonts: registerFonts, makeMeasurer: makeMeasurer, renderPdf: renderPdf, renderCanvas: renderCanvas
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = window.NCTE;
+  var PROJECT_ID = 'vbgdgsereklhhpurikpg', MCP_SERVER = 'Supabase', MCP_TOOL = 'execute_sql';
+  var FAMILY = 'LibSansPDF';
+  var CFG = window.NCT_CONFIG || {};
+
+  var S = {
+    caps: { db: null, sample: null, downloads: null, mcp: null }, hosted: false,
+    lib: new Map(), libLoaded: false, writes: {},
+    view: { name: 'library' }, cur: null, tab: 'preview', sel: new Set(), q: '',
+    queue: [], running: 0, fonts: null, meas: null, fontsReady: false,
+    notices: {}, edMsg: null, saveState: '', timers: {}, focusKey: null, rawTried: new Set(), zoom: 'width', requests: new Map(), localOnly: new Map(), canWrite: null, medlists: new Map(), medUi: {}
+  };
+  var app = document.getElementById('app');
+
+  /* ---------- small helpers ---------- */
+
+  function h(tag, attrs) {
+    var el = document.createElement(tag), k;
+    attrs = attrs || {};
+    for (k in attrs) {
+      var v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else if (k === 'value') el.value = v;
+      else if (k === 'checked' || k === 'disabled' || k === 'selected') el[k] = !!v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+    el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  }
+  function fill(el) { el.textContent = ''; for (var i = 1; i < arguments.length; i++) add(el, arguments[i]); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nowIso() { return new Date().toISOString(); }
+  function day(iso) { if (!iso) return ''; var d = new Date(iso); if (isNaN(d)) return String(iso).slice(0, 10); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function slug(s) { return String(s || '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60); }
+  function fileName(doc) { return doc.nct + (slug(doc.page && doc.page.title) ? '_' + slug(doc.page.title) : '') + '.pdf'; }
+  function move(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return false; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; return true; }
+  function plural(n, w) { return n + ' ' + (n === 1 ? w : (/[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's')); }
+
+  function notice(key, kind, label, text) { S.notices[key] = { kind: kind, label: label, text: text }; drawNotices(); }
+  function clearNotice(key) { if (S.notices[key]) { delete S.notices[key]; drawNotices(); } }
+  function drawNotices() {
+    var box = document.getElementById('notices'); fill(box);
+    Object.keys(S.notices).forEach(function (k) {
+      var n = S.notices[k];
+      box.appendChild(h('div', { class: 'notice' + (n.kind === 'bad' ? ' bad' : '') }, h('b', { text: n.label }), h('span', { text: n.text })));
+    });
+  }
+
+  /* Two-click confirmation in place of a dialog. */
+  function confirmClick(btn, askLabel, fn) {
+    if (btn.dataset.armed === '1') { btn.dataset.armed = ''; clearTimeout(btn._t); btn.classList.remove('confirming'); btn.textContent = btn._label; fn(); return; }
+    btn._label = btn.textContent; btn.dataset.armed = '1'; btn.textContent = askLabel; btn.classList.add('confirming');
+    btn._t = setTimeout(function () { btn.dataset.armed = ''; btn.textContent = btn._label; btn.classList.remove('confirming'); }, 4500);
+  }
+
+  /* ---------- fonts and PDF ---------- */
+
+  function toB64(buf) {
+    var bytes = new Uint8Array(buf), out = '', i;
+    for (i = 0; i < bytes.length; i += 0x8000) out += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(out);
+  }
+  function newPdf() {
+    var d = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter', compress: true });
+    E.registerFonts(d, S.fonts); return d;
+  }
+  async function loadFonts() {
+    try {
+      if (!window.jspdf) throw new Error('jsPDF missing');
+      var names = { n: 'Regular', b: 'Bold', i: 'Italic' }, b64 = {}, k;
+      for (k in names) {
+        var res = await fetch('fonts/LiberationSans-' + names[k] + '.ttf');
+        if (!res.ok) throw new Error('font ' + res.status);
+        var buf = await res.arrayBuffer();
+        b64[k] = toB64(buf);
+        try {
+          var ff = new FontFace(FAMILY, buf.slice(0), { weight: k === 'b' ? '700' : '400', style: k === 'i' ? 'italic' : 'normal' });
+          await ff.load(); document.fonts.add(ff);
+        } catch (e) { /* preview falls back to Arial; the PDF is unaffected */ }
+      }
+      S.fonts = b64; S.meas = E.makeMeasurer(newPdf()); S.fontsReady = true;
+      if (S.view.name === 'study' && S.cur) { drawSide(); refreshHead(); }
+    } catch (e) {
+      notice('fonts', 'bad', 'PDF engine did not load.', 'Previews and exports are off. Reload the page to try again.');
+    }
+  }
+  function pdfBytes(doc) {
+    var res = E.layout(doc.page, S.meas), d = newPdf();
+    d.setProperties({ title: (doc.page.title || doc.nct) + ' (' + doc.nct + ') eligibility', subject: 'Eligibility at a glance', creator: 'Eligibility One-Pagers' });
+    E.renderPdf(d, res);
+    return d.output('arraybuffer');
+  }
+  async function saveFile(filename, data) {
+    if (S.caps.downloads) {
+      try { await S.caps.downloads.save({ filename: filename, data: data }); return { ok: true }; }
+      catch (e) {
+        var c = e && e.code;
+        return { ok: false, msg: c === 'declined' ? 'Download cancelled.' : c === 'rate_limited' ? 'Another download prompt is open. Answer it, then try again.' : c === 'too_large' ? 'That file is too large to save here. Export fewer studies at once.' : 'The file could not be saved in this view.' };
+      }
+    }
+    if (!S.hosted) {
+      var url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data]));
+      var a = h('a', { href: url, download: filename }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      return { ok: true };
+    }
+    return { ok: false, msg: 'Downloads are not available in this view. Open the page in Claude to export.' };
+  }
+  async function exportZip(docs, btn) {
+    if (!S.fontsReady || !docs.length) return;
+    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Building ' + plural(docs.length, 'PDF') + '…';
+    try {
+      var zip = new window.JSZip();
+      docs.forEach(function (d) { zip.file(fileName(d), pdfBytes(d)); });
+      var blob = await zip.generateAsync({ type: 'blob' });
+      var r = await saveFile('eligibility-one-pagers_' + docs.length + '-studies_' + day(nowIso()) + '.zip', blob);
+      btn.textContent = r.ok ? 'Saved ' + plural(docs.length, 'PDF') : r.msg;
+    } catch (e) { btn.textContent = 'Export failed. Try again.'; }
+    setTimeout(function () { btn.textContent = label; btn.disabled = false; }, 2600);
+  }
+
+  /* ---------- storage ---------- */
+
+  function stamp(doc) {
+    doc.title = doc.page.title || ''; doc.updatedAt = nowIso();
+    var c = E.runChecks(doc);
+    doc.chk = { ready: c.ready, missing: c.missing.length, numbers: c.numbers.length };
+    return doc;
+  }
+  function putDoc(doc) {
+    var plain = clone(doc);
+    S.lib.set(doc.nct, plain);
+    if (!S.caps.db) return Promise.resolve(false);
+    if (S.canWrite === false) { S.localOnly.set(doc.nct, plain); viewOnly(); return Promise.resolve(false); }
+    var w = S.writes[doc.nct] || (S.writes[doc.nct] = { busy: false, next: null, promise: null });
+    if (w.busy) { w.next = plain; return w.promise; }
+    w.busy = true;
+    w.promise = (async function () {
+      var cur = plain, ok = true;
+      while (cur) {
+        try { await S.caps.db.doc('studies/' + doc.nct).set(cur); clearNotice('save'); S.localOnly.delete(doc.nct); }
+        catch (e) {
+          ok = false;
+          if (e && e.code === 'invalid_argument' && S.canWrite !== true) { S.localOnly.set(doc.nct, cur); viewOnly(); }
+          else notice('save', 'bad', 'Could not save.', e && e.code === 'quota_exceeded' ? 'The library storage is full. Delete studies you no longer need.' : e && e.code === 'invalid_argument' ? 'This study is too large to store. Trim very long notes.' : 'Your last change is not stored yet. It will retry on your next edit.');
+        }
+        cur = w.next; w.next = null;
+      }
+      w.busy = false; return ok;
+    })();
+    return w.promise;
+  }
+  function viewOnly() {
+    notice('save', 'warn', 'View only.', 'You can read and export, but your changes are not being saved to the shared library. Ask the owner to invite you by email as an Editor.');
+  }
+  async function removeDoc(nct) {
+    S.lib.delete(nct); S.sel.delete(nct); S.localOnly.delete(nct);
+    if (S.caps.db) { try { await S.caps.db.doc('studies/' + nct).delete(); } catch (e) { notice('save', 'bad', 'Could not delete.', 'Try again in a moment.'); } }
+  }
+  function subscribe() {
+    var t = setTimeout(function () { if (!S.libLoaded) notice('slow', 'warn', 'Still loading.', 'Your saved library cannot be reached yet.'); }, 10000);
+    S.caps.db.collection('studies').onSnapshot(function (snap) {
+      if (!snap.metadata.fromCache) { clearTimeout(t); clearNotice('slow'); }
+      var m = new Map();
+      snap.docs.forEach(function (d) { var v = d.data(); if (v && v.nct && v.page) m.set(v.nct, v); });
+      S.localOnly.forEach(function (v, k) { if (!m.has(k)) m.set(k, v); });
+      S.lib = m; S.libLoaded = true; onLibChange();
+    }, function () {
+      clearTimeout(t); clearNotice('slow'); S.libLoaded = true;
+      notice('db', 'bad', 'Library unavailable.', 'Saved studies could not be loaded in this view. Reload to try again.');
+      onLibChange();
+    });
+  }
+  function subscribeRequests() {
+    S.caps.db.collection('requests').onSnapshot(function (snap) {
+      var m = new Map();
+      snap.docs.forEach(function (d) { var v = d.data(); if (v && v.nct) m.set(v.nct, v); });
+      S.requests = m;
+      if (S.view.name === 'library') renderLibrary(); else if (S.view.name === 'add') drawReq();
+    }, function () { /* requests are optional */ });
+  }
+  function subscribeMedLists() {
+    S.caps.db.collection('medlists').onSnapshot(function (snap) {
+      var m = new Map();
+      snap.docs.forEach(function (d) { var v = d.data(); if (v && v.name && Array.isArray(v.rows)) m.set(d.id, v); });
+      S.medlists = m;
+      if (S.view.name === 'study' && S.cur && (S.medUi.load || S.medUi.save)) drawForm();
+    }, function () { /* saved lists are optional */ });
+  }
+  function pendingRequests() { return Array.from(S.requests.keys()).filter(function (n) { return !S.lib.has(n); }).sort(); }
+  function clearRequest(nct) {
+    if (S.requests.has(nct) && S.caps.db) S.caps.db.doc('requests/' + nct).delete().catch(function () { /* stays listed */ });
+  }
+  async function requestNcts(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      var nct = ids[i];
+      if (S.lib.has(nct)) { qUpsert({ nct: nct, title: S.lib.get(nct).title, state: 'exists' }); continue; }
+      try { await S.caps.db.doc('requests/' + nct).set({ nct: nct, at: nowIso() }); qUpsert({ nct: nct, title: '', state: 'requested' }); }
+      catch (e) { qUpsert({ nct: nct, title: '', state: 'error', msg: 'The request could not be saved. You may have view-only access: ask the owner to invite you by email as an Editor.' }); }
+    }
+    drawQueue();
+  }
+  /* Owner side: studies other people asked for. Their side: what is still waiting. */
+  function reqPanel() {
+    var pend = pendingRequests();
+    if (!pend.length) return null;
+    if (S.caps.mcp) {
+      var go = h('button', { class: 'primary', text: 'Fetch and draft ' + (pend.length === 1 ? 'it' : 'them'), onclick: function () {
+        if (S.view.name !== 'add') { location.hash = '#add'; setTimeout(function () { addNcts(pend.join(' ')); }, 60); } else addNcts(pend.join(' '));
+      } });
+      var no = h('button', { class: 'ghost', text: 'Dismiss', onclick: function () { confirmClick(no, 'Remove these requests?', function () { pend.forEach(clearRequest); }); } });
+      return h('div', { class: 'card row spread', style: 'border-color:var(--accent)' },
+        h('div', { class: 'grow' }, h('h2', { text: plural(pend.length, 'study') + ' requested by someone you share this with' }), h('div', { class: 'mono muted', text: pend.join('  ') })),
+        h('div', { class: 'row' }, no, go));
+    }
+    return h('div', { class: 'card' }, h('h2', { text: 'Waiting for the owner' }),
+      h('div', { class: 'small muted', text: 'These are fetched from the registry the next time the owner opens this tool. To add one right now, use a ClinicalTrials.gov JSON download instead.' }),
+      h('div', { class: 'mono', style: 'margin-top:6px', text: pend.join('  ') }));
+  }
+
+  function onLibChange() {
+    if (S.view.name === 'library') renderLibrary();
+    else if (S.view.name === 'add') drawQueue();
+    else if (S.view.name === 'study' && !S.cur) renderStudy();
+    else if (S.view.name === 'study' && S.cur) {
+      var live = S.lib.get(S.cur.nct);
+      if (live && (live.pendingSections || live.pendingPage)) {
+        S.cur.pendingSections = clone(live.pendingSections || []); S.cur.pendingPage = clone(live.pendingPage || {});
+        takeInbox(S.cur); drawForm(); drawSide(); doSave();
+      }
+    }
+  }
+
+  /* ---------- registry fetch ---------- */
+
+  function dig(v, depth) {
+    depth = depth || 0;
+    if (v == null || depth > 7) return null;
+    var r, i;
+    if (Array.isArray(v)) {
+      if (v.length && v.every(function (x) { return x && typeof x === 'object' && 'nct' in x && 'ok' in x; })) return v;
+      for (i = 0; i < v.length; i++) { r = dig(v[i], depth + 1); if (r) return r; }
+      return null;
+    }
+    if (typeof v === 'object') {
+      for (var k in v) { r = dig(v[k], depth + 1); if (r) return r; }
+      return null;
+    }
+    if (typeof v === 'string') {
+      var t = v.trim();
+      if (t[0] === '{' || t[0] === '[') { try { r = dig(JSON.parse(t), depth + 1); if (r) return r; } catch (e) { /* not JSON */ } }
+      var a = v.indexOf('[{'), b = v.lastIndexOf('}]');
+      if (a >= 0 && b > a) { try { return dig(JSON.parse(v.slice(a, b + 2)), depth + 1); } catch (e2) { /* not JSON */ } }
+    }
+    return null;
+  }
+  async function fetchRegistry(ncts) {
+    if (!S.caps.mcp) throw { code: 'no_mcp' };
+    var out = [];
+    for (var i = 0; i < ncts.length; i += 5) {
+      var chunk = ncts.slice(i, i + 5).filter(function (n) { return /^NCT\d{8}$/.test(n); });
+      if (!chunk.length) continue;
+      var q = 'select nct_tool.fetch_batch(array[' + chunk.map(function (n) { return "'" + n + "'"; }).join(',') + ']) as nct_payload';
+      var r = await S.caps.mcp.callTool(MCP_SERVER, MCP_TOOL, { project_id: PROJECT_ID, query: q });
+      var arr = dig(r && r.payload) || dig(r && r.content) || dig(r);
+      if (!arr) throw { code: 'bad_payload' };
+      out = out.concat(arr);
+    }
+    return out;
+  }
+  function mcpMsg(e) {
+    var c = e && e.code;
+    if (c === 'server_not_connected' || c === 'server_not_found') return 'Supabase is not connected in Claude. Add it under Settings → Connectors, or use a file or pasted text instead.';
+    if (c === 'needs_reauth') return 'Supabase needs reconnecting in Claude (Settings → Connectors).';
+    if (c === 'not_in_manifest' || c === 'approval_required' || c === 'consent_required' || c === 'not_granted') return 'This page was not allowed to use Supabase. Allow it when Claude asks, or use a file or pasted text instead.';
+    if (c === 'selection_required') return 'You have more than one Supabase connector. Choose one when Claude asks, then try again.';
+    if (c === 'blocked_by_policy') return 'Your organization blocks this Supabase tool for pages.';
+    if (c === 'tool_error') return 'Supabase reported an error: ' + String((e && e.message) || '').slice(0, 180);
+    if (c === 'no_mcp') return 'Registry fetch is not available in this view. Use a file or pasted text instead.';
+    if (c === 'bad_payload') return 'The registry answer could not be read. Try again.';
+    return 'Supabase did not answer. Try again in a moment.';
+  }
+  function regErr(code) {
+    if (code === 'http_404' || code === 'http_400') return 'Not found on ClinicalTrials.gov. Check the number.';
+    if (code === 'not_an_nct_id') return 'Not a valid NCT number.';
+    return 'ClinicalTrials.gov did not return this record (' + String(code || 'error').slice(0, 60) + ').';
+  }
+
+  /* ---------- drafting ---------- */
+
+  function sampleMsg(e) {
+    var c = e && e.code;
+    if (c === 'no_sample' || c === 'capability_disabled' || c === 'sampling_disabled' || c === 'not_declared') return 'AI drafting is not available in this view.';
+    if (c === 'not_granted') return 'AI drafting was not allowed for this page.';
+    if (c === 'rate_limited') return 'Claude usage limit reached. Try again later.';
+    if (c === 'invalid_json' || c === 'bad_draft' || c === 'empty_completion') return 'The AI draft came back malformed. Try again.';
+    if (c === 'prompt_too_large') return 'This record is too long to draft in one go.';
+    if (c === 'refused') return 'Claude declined to draft this record.';
+    if (c === 'no_criteria') return 'This record has no eligibility text to summarize.';
+    if (c === 'session_expired') return 'Sign in to Claude again, then retry.';
+    return 'AI drafting failed. Try again.';
+  }
+  function fitOnePage(page) {
+    if (!S.meas) return;
+    var titles = ['PLAIN-LANGUAGE KEY', 'STUDY SNAPSHOT'];
+    for (var i = 0; i < titles.length; i++) {
+      if (!E.layout(page, S.meas).overflow) return;
+      var sec = page.sections.find(function (s) { return s.title === titles[i]; });
+      if (sec) sec.hidden = true;
+    }
+  }
+  async function draftDoc(raw, opts) {
+    opts = opts || {};
+    if (!String(raw.criteriaText || '').trim()) throw { code: 'no_criteria' };
+    var crit = E.splitCriteria(raw.criteriaText), page, by;
+    if (opts.verbatim || CFG.noAI) { page = E.verbatimPage(raw, crit, !!CFG.noAI); by = CFG.noAI ? 'registry' : 'verbatim'; }
+    else {
+      if (!S.caps.sample) throw { code: 'no_sample' };
+      var o = { modelTier: 'complex' };
+      if (opts.fresh) o.cache = false;
+      var d = await S.caps.sample.json(E.buildPrompt(raw, crit), o);
+      if (!d || typeof d !== 'object' || !Array.isArray(d.inclusion) || !Array.isArray(d.exclusion)) throw { code: 'bad_draft' };
+      page = E.draftToPage(raw, crit, d); by = 'ai';
+    }
+    fitOnePage(page);
+    var old = S.lib.get(raw.nct);
+    if (old && old.page) {
+      var mine = (old.page.sections || []).find(function (s) { return s.mine; });
+      var at = page.sections.findIndex(function (s) { return s.mine; });
+      if (mine && at >= 0) page.sections[at] = clone(mine);
+      /* sections added by hand (medication tables, anything on page 2) survive a re-draft */
+      (old.page.sections || []).forEach(function (s) { if (!s.mine && (s.kind === 'meds' || s.page === 2 || s.manual)) page.sections.push(clone(s)); });
+      ['kicker2', 'subtitle2', 'footer2'].forEach(function (k) { if (old.page[k] != null) page[k] = old.page[k]; });
+    }
+    var doc = { nct: raw.nct, status: 'draft', draftedBy: by, source: raw.pasted ? 'paste' : (opts.source || 'registry'), createdAt: (old && old.createdAt) || nowIso(), raw: raw, page: page };
+    stamp(doc); await putDoc(doc);
+    return doc;
+  }
+
+  /* ---------- queue (Add studies) ---------- */
+
+  function qFind(nct) { return S.queue.find(function (q) { return q.nct === nct; }); }
+  function qUpsert(item) {
+    var i = S.queue.findIndex(function (q) { return q.nct === item.nct; });
+    if (i >= 0) S.queue[i] = item; else S.queue.unshift(item);
+    return item;
+  }
+  function pump() {
+    while (S.running < 2) {
+      var it = S.queue.find(function (q) { return q.state === 'waiting'; });
+      if (!it) break;
+      runItem(it);
+    }
+  }
+  async function runItem(it) {
+    S.running += 1; it.state = 'drafting'; it.msg = ''; drawQueue();
+    try {
+      var doc = await draftDoc(it.raw, { fresh: it.fresh, verbatim: it.verbatim, source: it.source });
+      it.state = 'done'; it.title = doc.page.title; clearRequest(it.nct);
+    } catch (e) { it.state = 'error'; it.msg = sampleMsg(e); it.canVerbatim = true; }
+    S.running -= 1; drawQueue(); pump();
+  }
+  async function addNcts(text, force) {
+    var ids = (String(text).toUpperCase().match(/NCT\d{8}/g) || []).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    if (!ids.length) return 'No NCT numbers found. They look like NCT06846320.';
+    if (ids.length > 40) return 'That is ' + ids.length + ' studies. Add up to 40 at a time.';
+    if (!S.caps.mcp && S.hosted && S.caps.db) { await requestNcts(ids); return ''; }
+    var need = [];
+    ids.forEach(function (nct) {
+      if (S.lib.has(nct) && !force) { qUpsert({ nct: nct, title: S.lib.get(nct).title, state: 'exists' }); clearRequest(nct); return; }
+      qUpsert({ nct: nct, title: '', state: 'fetching', fresh: !!force }); need.push(nct);
+    });
+    drawQueue();
+    if (!need.length) return '';
+    try {
+      var res = await fetchRegistry(need);
+      need.forEach(function (nct) {
+        var it = qFind(nct), r = res.find(function (x) { return String(x.nct).toUpperCase() === nct; });
+        if (!it) return;
+        if (!r) { it.state = 'error'; it.msg = 'No answer for this record. Try again.'; return; }
+        if (!r.ok) { it.state = 'error'; it.msg = regErr(r.error); if (/^http_4/.test(String(r.error))) clearRequest(nct); return; }
+        it.raw = E.extractRaw(r.study); it.raw.nct = it.raw.nct || nct; it.raw.fetchedAt = nowIso();
+        it.title = it.raw.briefTitle; it.state = 'waiting'; it.source = 'registry';
+      });
+    } catch (e) {
+      need.forEach(function (nct) { var it = qFind(nct); if (it && it.state === 'fetching') { it.state = 'error'; it.msg = mcpMsg(e); } });
+    }
+    drawQueue(); pump();
+    return '';
+  }
+  function addStudies(studies, source) {
+    var n = 0;
+    studies.forEach(function (st) {
+      var raw; try { raw = E.extractRaw(st); } catch (e) { return; }
+      if (!raw.nct) return;
+      raw.fetchedAt = nowIso(); n += 1;
+      if (S.lib.has(raw.nct)) qUpsert({ nct: raw.nct, title: S.lib.get(raw.nct).title, state: 'exists', raw: raw, source: source });
+      else qUpsert({ nct: raw.nct, title: raw.briefTitle, state: 'waiting', raw: raw, source: source });
+    });
+    drawQueue(); pump();
+    return n;
+  }
+  async function addFile(file) {
+    var text = await file.text(), data;
+    try { data = JSON.parse(text); } catch (e) { return 'That file is not JSON. On ClinicalTrials.gov choose Download, then JSON.'; }
+    var list = Array.isArray(data) ? data : Array.isArray(data.studies) ? data.studies : [data];
+    var own = list.filter(function (x) { return x && x.nct && x.page && Array.isArray(x.page.sections); });
+    var lists = data && Array.isArray(data.medlists) ? data.medlists.filter(function (l) { return l && l.name && Array.isArray(l.rows); }) : [];
+    if (own.length || lists.length) {
+      var nLists = 0;
+      if (S.caps.db) for (var i = 0; i < lists.length; i++) {
+        var l = clone(lists[i]), id = String(l.id || slug(l.name).toLowerCase() || E.uid()); delete l.id;
+        if (S.medlists.has(id)) continue;
+        try { await S.caps.db.doc('medlists/' + id).set(l); nLists += 1; } catch (e) { /* skipped */ }
+      }
+      var res = own.length ? await importDocs(own) : '';
+      return nLists ? '' : res || (lists.length ? 'Those saved lists are already here.' : '');
+    }
+    var n = addStudies(list, 'file');
+    return n ? '' : 'No studies found in that file.';
+  }
+  /* One-pagers exported from this tool (or its Claude version): saved as they are, never overwriting. */
+  async function importDocs(list) {
+    var added = 0;
+    for (var i = 0; i < list.length; i++) {
+      var d = clone(list[i]); d.nct = String(d.nct).toUpperCase();
+      if (S.lib.has(d.nct)) { qUpsert({ nct: d.nct, title: S.lib.get(d.nct).title, state: 'exists' }); continue; }
+      d.status = d.status || 'draft'; d.createdAt = d.createdAt || nowIso(); stamp(d);
+      await putDoc(d); qUpsert({ nct: d.nct, title: d.title, state: 'done' }); added += 1;
+    }
+    drawQueue(); if (S.view.name === 'library') renderLibrary();
+    return added ? '' : 'Those studies are already in the library.';
+  }
+  function addPaste(id, text) {
+    id = String(id || '').trim().toUpperCase();
+    if (!/^[A-Z0-9][A-Z0-9\-]{2,39}$/.test(id)) return 'Enter the NCT number (or a short ID using letters, digits and hyphens).';
+    if (String(text || '').trim().length < 40) return 'Paste the eligibility text first.';
+    var raw = E.extractRaw({ protocolSection: { identificationModule: { nctId: id }, eligibilityModule: { eligibilityCriteria: text } } });
+    raw.pasted = true; raw.fetchedAt = nowIso();
+    if (S.lib.has(id)) qUpsert({ nct: id, title: S.lib.get(id).title, state: 'exists', raw: raw, source: 'paste' });
+    else qUpsert({ nct: id, title: 'Pasted text', state: 'waiting', raw: raw, source: 'paste' });
+    drawQueue(); pump();
+    return '';
+  }
+
+  /* ---------- routing ---------- */
+
+  function route() {
+    var hsh = (location.hash || '').replace(/^#/, '');
+    flushSave();
+    S.cur = null; S.edMsg = null;
+    if (hsh === 'add') S.view = { name: 'add' };
+    else if (/^s-[A-Za-z0-9\-]+$/.test(hsh)) S.view = { name: 'study', nct: hsh.slice(2).toUpperCase() };
+    else S.view = { name: 'library' };
+    S.tab = 'preview';
+    document.getElementById('nav-library').toggleAttribute('aria-current', false);
+    document.getElementById('nav-add').toggleAttribute('aria-current', false);
+    if (S.view.name === 'add') document.getElementById('nav-add').setAttribute('aria-current', 'page');
+    else document.getElementById('nav-library').setAttribute('aria-current', 'page');
+    render();
+    window.scrollTo(0, 0);
+  }
+  function render() {
+    if (S.view.name === 'add') renderAdd();
+    else if (S.view.name === 'study') renderStudy();
+    else renderLibrary();
+  }
+
+  /* ---------- library view ---------- */
+
+  function chipsFor(d) {
+    var out = [h('span', { class: 'chip ' + (d.status === 'reviewed' ? 'good' : 'accent'), text: d.status === 'reviewed' ? 'Reviewed' : 'Draft' })];
+    if (d.draftedBy === 'verbatim' && !CFG.noAI) out.push(h('span', { class: 'chip warn', text: 'Registry wording' }));
+    if (d.chk && d.chk.ready) {
+      if (d.chk.missing) out.push(h('span', { class: 'chip bad', text: d.chk.missing + ' not covered' }));
+      else if (d.chk.numbers) out.push(h('span', { class: 'chip warn', text: plural(d.chk.numbers, 'number') + ' to check' }));
+      else out.push(h('span', { class: 'chip good', text: 'All criteria covered' }));
+    }
+    if (d.registryChanged) out.push(h('span', { class: 'chip warn', text: 'Registry changed' }));
+    return out;
+  }
+  function sponsorOf(d) {
+    if (d.raw && d.raw.sponsor) return d.raw.sponsor;
+    var f = ((d.page && d.page.facts) || []).find(function (x) { return /^sponsor$/i.test(String(x.k || '').trim()); });
+    return f ? f.v : '';
+  }
+  function libDocs() {
+    var q = S.q.trim().toLowerCase(), all = Array.from(S.lib.values());
+    all.sort(function (a, b) { return String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')); });
+    if (!q) return all;
+    return all.filter(function (d) {
+      var r = d.raw || {};
+      return [d.nct, d.title, sponsorOf(d), r.briefTitle, (r.conditions || []).join(' '), r.acronym].join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function starterBtn() {
+    if (!CFG.starter) return null;
+    var b = h('button', { text: 'Import the ' + CFG.starterLabel, onclick: async function () {
+      b.disabled = true; b.textContent = 'Importing…';
+      try { var r = await fetch(CFG.starter); if (!r.ok) throw new Error('x'); await importDocs(await r.json()); }
+      catch (e) { b.disabled = false; b.textContent = 'Import failed. Try again.'; }
+    } });
+    return b;
+  }
+  function renderLibrary() {
+    var docs = libDocs(), total = S.lib.size;
+    var head = h('div', { class: 'row spread' },
+      h('div', {}, h('h1', { text: 'Library' }), h('div', { class: 'muted small', text: S.libLoaded ? plural(total, 'study') + ' saved' : 'Loading your saved studies…' })),
+      h('a', { class: 'btn', href: '#add', text: 'Add studies' }));
+    if (S.libLoaded && !total) {
+      fill(app, h('div', { class: 'stack' }, head, h('div', { class: 'card empty' },
+        h('h2', { text: 'No studies yet' }),
+        h('p', { text: CFG.noAI ? 'Enter one or more NCT numbers and the tool pulls each record from ClinicalTrials.gov, lays out a one-page inclusion and exclusion sheet, and keeps it here for everyone with the password to edit and export.' : 'Enter one or more NCT numbers and the tool pulls each record from ClinicalTrials.gov, drafts a one-page inclusion and exclusion summary, and keeps it here for you to edit and export.' }),
+        h('div', { class: 'row', style: 'justify-content:center' }, h('a', { class: 'btn', href: '#add', text: 'Add your first studies' }), starterBtn())), reqPanel()));
+      return;
+    }
+    Array.from(S.sel).forEach(function (n) { if (!S.lib.has(n)) S.sel.delete(n); });
+    var selDocs = function () { return Array.from(S.sel).map(function (n) { return S.lib.get(n); }).filter(Boolean); };
+    var zipBtn = h('button', { class: 'primary', disabled: !S.sel.size || !S.fontsReady, text: 'Download ' + (S.sel.size || '') + ' selected as zip', onclick: function () { exportZip(selDocs(), zipBtn); } });
+    var delBtn = h('button', { class: 'danger', disabled: !S.sel.size, text: 'Delete selected', onclick: function () {
+      confirmClick(delBtn, 'Delete ' + plural(S.sel.size, 'study') + '?', async function () { var ids = Array.from(S.sel); for (var i = 0; i < ids.length; i++) await removeDoc(ids[i]); renderLibrary(); });
+    } });
+    var exp = h('button', { text: 'Export library', title: 'Download every study and saved medication list as one file, for backup or to move into another copy of this tool', onclick: async function () {
+      exp.disabled = true;
+      var data = { exportedAt: nowIso(), studies: Array.from(S.lib.values()), medlists: Array.from(S.medlists.entries()).map(function (e) { return Object.assign({ id: e[0] }, e[1]); }) };
+      var r = await saveFile('eligibility-library_' + day(nowIso()) + '.json', JSON.stringify(data));
+      exp.disabled = false; if (!r.ok) { exp.textContent = r.msg; setTimeout(function () { exp.textContent = 'Export library'; }, 3000); }
+    } });
+    var search = h('input', { type: 'search', id: 'lib-search', placeholder: 'Search by NCT, title, sponsor or condition', value: S.q, 'aria-label': 'Search library', oninput: function () { S.q = search.value; drawRows(); } });
+    var allBox = h('input', { type: 'checkbox', id: 'lib-all', 'aria-label': 'Select all shown', onchange: function () {
+      libDocs().forEach(function (d) { if (allBox.checked) S.sel.add(d.nct); else S.sel.delete(d.nct); }); renderLibrary();
+    } });
+    var tbody = h('tbody');
+    function drawRows() {
+      var list = libDocs(); fill(tbody);
+      allBox.checked = list.length > 0 && list.every(function (d) { return S.sel.has(d.nct); });
+      if (!list.length) { tbody.appendChild(h('tr', {}, h('td', { colspan: '6', class: 'muted', text: S.libLoaded ? 'No studies match that search.' : 'Loading…' }))); return; }
+      list.forEach(function (d) {
+        var r = d.raw || {};
+        var cb = h('input', { type: 'checkbox', checked: S.sel.has(d.nct), 'aria-label': 'Select ' + d.nct, onclick: function (ev) { ev.stopPropagation(); }, onchange: function () { if (cb.checked) S.sel.add(d.nct); else S.sel.delete(d.nct); renderLibrary(); } });
+        tbody.appendChild(h('tr', { onclick: function () { location.hash = '#s-' + d.nct; } },
+          h('td', { class: 'check', onclick: function (ev) { ev.stopPropagation(); } }, cb),
+          h('td', {}, h('div', { class: 't', text: d.title || d.nct }), h('div', { class: 'small muted' }, h('span', { class: 'mono', text: d.nct }), sponsorOf(d) ? '  ·  ' + sponsorOf(d) : '')),
+          h('td', { text: E.phaseLabel(r.phases) || ((/(Phase [\w\/ ]+)\s*$/.exec((d.page && d.page.idLine) || '') || [])[1] || '') }),
+          h('td', {}, h('div', { class: 'chips' }, chipsFor(d))),
+          h('td', { class: 'mono', text: r.lastUpdate || '' }),
+          h('td', { class: 'mono', text: day(d.updatedAt) })));
+      });
+    }
+    fill(app, h('div', { class: 'stack' }, head, reqPanel(),
+      h('div', { class: 'lib-tools' }, search, h('span', { class: 'grow' }), exp, delBtn, zipBtn),
+      h('div', { class: 'table-wrap' }, h('table', { class: 'lib' },
+        h('thead', {}, h('tr', {}, h('th', { class: 'check' }, allBox), h('th', { text: 'Study' }), h('th', { text: 'Phase' }), h('th', { text: 'Status' }), h('th', { text: 'Registry updated' }), h('th', { text: 'Edited' }))), tbody))));
+    drawRows();
+  }
+
+  /* ---------- add view ---------- */
+
+  var queueBox = null, reqBox = null;
+  function drawReq() { if (reqBox && S.view.name === 'add') fill(reqBox, reqPanel()); }
+  function renderAdd() {
+    var msg = h('div', { class: 'small', role: 'status' });
+    function say(t, bad) { msg.textContent = t || ''; msg.style.color = bad ? 'var(--bad)' : 'var(--muted)'; }
+    var ta = h('textarea', { id: 'nct-input', class: 'tall', rows: '4', placeholder: 'NCT06793397, NCT06846320\nOne or many. Commas, spaces or new lines all work.', 'aria-label': 'NCT numbers' });
+    var relay = S.hosted && S.mcpKnown && !S.caps.mcp;
+    var go = h('button', { class: 'primary', text: relay ? 'Request these studies' : CFG.noAI ? 'Fetch studies' : 'Fetch and draft', onclick: async function () {
+      go.disabled = true; say('');
+      var err = await addNcts(ta.value);
+      go.disabled = false;
+      if (err) say(err, true); else ta.value = '';
+    } });
+    var fetchNote = CFG.noAI ? 'Pulls each record from ClinicalTrials.gov and lays out its inclusion and exclusion criteria as a one-pager, in the registry\'s own wording, ready for you to edit.' : !S.hosted ? 'Registry fetch needs the page to be open in Claude.' : relay ? 'The registry fetch runs on the owner\'s connection. Numbers you enter here are saved as requests and fetched the next time the owner opens the tool. To add a study right now, use the file option: on the study\'s ClinicalTrials.gov page choose Download, then JSON.' : 'Pulls each record from ClinicalTrials.gov through your Supabase connector, then drafts the one-pager with Claude. Claude asks your permission the first time.';
+
+    var file = h('input', { type: 'file', id: 'file-input', accept: '.json,application/json', onchange: async function () {
+      if (!file.files[0]) return; var e = await addFile(file.files[0]); file.value = ''; say2(e, !!e);
+    } });
+    var msg2 = h('div', { class: 'small', role: 'status' });
+    function say2(t, bad) { msg2.textContent = t || ''; msg2.style.color = bad ? 'var(--bad)' : 'var(--muted)'; }
+    var drop = h('div', { class: 'drop' }, h('div', { text: 'Drop a ClinicalTrials.gov JSON download here, or a library file exported from this tool, or choose a file. One file can hold many studies.' }), h('div', { style: 'margin-top:8px' }, file));
+    drop.addEventListener('dragover', function (ev) { ev.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+    drop.addEventListener('drop', async function (ev) {
+      ev.preventDefault(); drop.classList.remove('over');
+      var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (f) { var e = await addFile(f); say2(e, !!e); }
+    });
+    var pid = h('input', { type: 'text', id: 'paste-id', placeholder: 'NCT number', 'aria-label': 'NCT number for pasted text' });
+    var ptxt = h('textarea', { id: 'paste-text', class: 'tall', rows: '5', placeholder: 'Paste the inclusion and exclusion criteria text here', 'aria-label': 'Pasted criteria text' });
+    var pgo = h('button', { text: CFG.noAI ? 'Add from pasted text' : 'Draft from pasted text', onclick: function () { var e = addPaste(pid.value, ptxt.value); say2(e, !!e); if (!e) { pid.value = ''; ptxt.value = ''; } } });
+
+    queueBox = h('div', { class: 'card' });
+    reqBox = h('div');
+    fill(app, h('div', { class: 'stack' },
+      h('div', {}, h('h1', { text: 'Add studies' }), h('div', { class: 'muted small', text: 'Each study becomes an editable one-page eligibility summary in your library.' })),
+      h('div', { class: 'add-grid' },
+        h('div', { class: 'card stack' }, h('div', {}, h('h2', { text: 'By NCT number' }), h('div', { class: 'hint', text: fetchNote })), ta, h('div', { class: 'row' }, go, msg)),
+        h('div', { class: 'card stack' }, h('div', {}, h('h2', { text: 'From a file or pasted text' }), h('div', { class: 'hint', text: CFG.noAI ? 'For studies that are not on ClinicalTrials.gov, or to import one-pagers exported from another copy of this tool.' : 'A backup for when the registry fetch is unavailable.' })), drop,
+          h('details', { class: 'alt' }, h('summary', { text: 'Paste registry text instead' }), h('div', { class: 'stack' }, pid, ptxt, h('div', { class: 'row' }, pgo))), msg2)),
+      reqBox, queueBox));
+    drawReq(); drawQueue();
+  }
+  function drawQueue() {
+    if (!queueBox || S.view.name !== 'add') return;
+    var done = S.queue.filter(function (q) { return q.state === 'done' && S.lib.has(q.nct); });
+    var busy = S.queue.some(function (q) { return q.state === 'fetching' || q.state === 'waiting' || q.state === 'drafting'; });
+    var zipBtn = h('button', { class: 'primary', disabled: !done.length || busy || !S.fontsReady, text: 'Download these ' + (done.length || '') + ' as zip', onclick: function () { exportZip(done.map(function (q) { return S.lib.get(q.nct); }), zipBtn); } });
+    var clear = h('button', { class: 'ghost', disabled: busy || !S.queue.length, text: 'Clear list', onclick: function () { S.queue = []; drawQueue(); } });
+    var rows = h('div', { class: 'queue' });
+    if (!S.queue.length) rows.appendChild(h('div', { class: 'muted', text: 'Nothing in progress. Studies you add appear here while they are fetched and drafted.' }));
+    S.queue.forEach(function (it) {
+      var st = h('div', { class: 'q-state' });
+      if (it.state === 'fetching') add(st, [h('span', { class: 'spin' }), 'Fetching from the registry']);
+      else if (it.state === 'waiting') add(st, h('span', { class: 'muted', text: 'Waiting to draft' }));
+      else if (it.state === 'requested') add(st, [h('span', { class: 'chip accent', text: 'Requested' }), h('span', { class: 'muted small', text: 'Fetched when the owner next opens the tool' })]);
+      else if (it.state === 'drafting') add(st, [h('span', { class: 'spin' }), it.verbatim || CFG.noAI ? 'Building' : 'Drafting with Claude (about a minute)']);
+      else if (it.state === 'done') add(st, [h('span', { class: 'chip good', text: CFG.noAI ? 'Added' : 'Drafted' }), h('a', { class: 'btn', href: '#s-' + it.nct, text: 'Open' })]);
+      else if (it.state === 'exists') {
+        var redo = h('button', { text: 'Redo from scratch', onclick: function () {
+          confirmClick(redo, 'Replace my edits?', function () {
+            if (it.raw) { it.state = 'waiting'; it.fresh = true; drawQueue(); pump(); }
+            else addNcts(it.nct, true);
+          });
+        } });
+        add(st, [h('span', { class: 'chip', text: 'Already in library' }), h('a', { class: 'btn', href: '#s-' + it.nct, text: 'Open' }), redo]);
+      } else if (it.state === 'error') {
+        add(st, h('span', { class: 'chip bad', text: 'Stopped' }));
+        if (it.raw) {
+          add(st, h('button', { text: 'Try again', onclick: function () { it.state = 'waiting'; it.verbatim = false; it.fresh = true; drawQueue(); pump(); } }));
+          if (it.canVerbatim) add(st, h('button', { text: 'Use registry wording as is', onclick: function () { it.state = 'waiting'; it.verbatim = true; drawQueue(); pump(); } }));
+        } else if (/^NCT\d{8}$/.test(it.nct)) add(st, h('button', { text: 'Try again', onclick: function () { addNcts(it.nct, true); } }));
+      }
+      rows.appendChild(h('div', { class: 'q-row' },
+        h('span', { class: 'mono', text: it.nct }),
+        h('div', { class: 'grow' }, h('div', { text: it.title || (it.state === 'fetching' ? '…' : '') }), it.msg ? h('div', { class: 'small', style: 'color:var(--bad)', text: it.msg }) : null),
+        st));
+    });
+    fill(queueBox, h('div', { class: 'row spread', style: 'margin-bottom:6px' }, h('h2', { text: 'This batch' }), h('div', { class: 'row' }, clear, zipBtn)), rows);
+  }
+
+  /* ---------- study editor ---------- */
+
+  var ed = {};
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function growAll() { requestAnimationFrame(function () { app.querySelectorAll('textarea:not(.tall)').forEach(grow); }); }
+  function wrapSel(t, mark) {
+    var a = t.selectionStart, b = t.selectionEnd, v = t.value;
+    t.value = v.slice(0, a) + mark + v.slice(a, b) + mark + v.slice(b);
+    t.selectionStart = a + mark.length; t.selectionEnd = b + mark.length;
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  function field(o) {
+    /* o: {get,set,area,placeholder,label,cls,key,onEnter,onEmptyBack} */
+    var el = o.area ? h('textarea', { rows: '1', placeholder: o.placeholder, 'aria-label': o.label, class: o.cls }) : h('input', { type: 'text', placeholder: o.placeholder, 'aria-label': o.label, class: o.cls });
+    el.value = o.get() || '';
+    if (o.key) el.dataset.k = o.key;
+    el.addEventListener('input', function () { o.set(el.value); if (o.area) grow(el); touch(); if (o.after) o.after(); });
+    el.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'b' || ev.key === 'B')) { ev.preventDefault(); wrapSel(el, '**'); }
+      else if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'i' || ev.key === 'I')) { ev.preventDefault(); wrapSel(el, '*'); }
+      else if (ev.key === 'Enter' && !ev.shiftKey && o.onEnter) { ev.preventDefault(); o.onEnter(); }
+      else if (ev.key === 'Backspace' && el.value === '' && o.onEmptyBack) { ev.preventDefault(); o.onEmptyBack(); }
+    });
+    return el;
+  }
+  function ib(label, glyph, fn, cls) { return h('button', { class: 'icon ' + (cls || ''), title: label, 'aria-label': label, text: glyph, onclick: fn }); }
+
+  function touch() {
+    setSave('Saving…');
+    clearTimeout(S.timers.prev); S.timers.prev = setTimeout(drawSide, 140);
+    clearTimeout(S.timers.save); S.timers.save = setTimeout(doSave, 700);
+  }
+  function doSave() {
+    clearTimeout(S.timers.save); S.timers.save = null;
+    if (!S.cur) return Promise.resolve();
+    stamp(S.cur);
+    return putDoc(S.cur).then(function (ok) { setSave(S.caps.db ? (ok === false ? 'Not saved' : 'Saved') : 'Not saved (no storage in this view)'); });
+  }
+  function flushSave() { if (S.timers.save && S.cur) doSave(); }
+  function setSave(t) { S.saveState = t; if (ed.save) ed.save.textContent = t; }
+  function restructure(focusKey) { S.focusKey = focusKey || null; drawForm(); touch(); }
+
+  function takeInbox(doc) {
+    if (!doc.pendingSections && !doc.pendingPage) return false;
+    var have = {};
+    (doc.page.sections || []).forEach(function (s) { have[s.id] = 1; });
+    (doc.pendingSections || []).forEach(function (s) { if (s && !have[s.id]) doc.page.sections.push(s); });
+    Object.keys(doc.pendingPage || {}).forEach(function (k) { if (/^(kicker2|subtitle2|footer2)$/.test(k) && doc.page[k] == null) doc.page[k] = doc.pendingPage[k]; });
+    delete doc.pendingSections; delete doc.pendingPage;
+    return true;
+  }
+  function parseMedRows(text) {
+    return String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+      var cells = (l.indexOf('\t') >= 0 ? l.split('\t') : l.split(/\s{2,}|\s*[|;]\s*/)).map(function (c) { return c.trim(); });
+      var drug = (cells[0] || '').replace(/^[•\-*]\s*/, ''), brand = '', rest = cells.slice(1).filter(function (c) { return c !== ''; });
+      var m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(drug);
+      if (m) { drug = m[1]; brand = m[2].replace(/[®™]/g, '').trim(); }
+      else if (rest.length >= 3 || (rest.length && !/\d/.test(rest[0]))) { brand = rest[0].replace(/[®™]/g, ''); rest = rest.slice(1); }
+      return { drug: drug.replace(/[®™]/g, '').trim(), brand: brand, d1: rest[0] || '', d2: rest[1] || '' };
+    }).filter(function (r) { return r.drug && !/^(drug|medication|name)\b/i.test(r.drug); });
+  }
+  function ensureRaw() {
+    var doc = S.cur;
+    if (!doc || doc.raw || !S.caps.mcp || !/^NCT\d{8}$/.test(doc.nct) || S.rawTried.has(doc.nct)) return;
+    S.rawTried.add(doc.nct);
+    fetchRegistry([doc.nct]).then(function (res) {
+      var r = res[0];
+      if (!r || !r.ok || !S.cur || S.cur.nct !== doc.nct) return;
+      S.cur.raw = E.extractRaw(r.study); S.cur.raw.fetchedAt = nowIso();
+      doSave(); drawSide(); refreshHead();
+    }).catch(function () { /* checks stay off until the registry text is loaded */ });
+  }
+
+  function renderStudy() {
+    var nct = S.view.nct;
+    if (!S.cur) {
+      var src = S.lib.get(nct);
+      if (!src) {
+        fill(app, h('div', { class: 'card empty' }, h('h2', { text: S.libLoaded ? 'Study not found' : 'Loading…' }),
+          S.libLoaded ? h('p', { text: nct + ' is not in your library.' }) : null, S.libLoaded ? h('a', { class: 'btn', href: '#library', text: 'Back to library' }) : null));
+        return;
+      }
+      S.cur = clone(src); S.saveState = S.caps.db ? 'Saved' : '';
+      (S.cur.page.sections || []).forEach(function (s) { if (!s.id) s.id = E.uid(); });
+      if (takeInbox(S.cur)) setTimeout(doSave, 0);
+    }
+    ed = {};
+    ed.head = h('div', { class: 'ed-head' });
+    ed.msg = h('div');
+    ed.form = h('div', { class: 'ed-form' });
+    ed.side = h('div', { class: 'ed-side' });
+    fill(app, ed.head, ed.msg, h('div', { class: 'ed-grid' }, ed.form, ed.side));
+    refreshHead(); drawForm(); drawSideShell(); drawSide(); drawMsg();
+    ensureRaw();
+  }
+
+  function refreshHead() {
+    if (!ed.head || !S.cur) return;
+    var d = S.cur;
+    ed.title = h('h1', { text: d.page.title || d.nct });
+    ed.save = h('span', { class: 'small muted', text: S.saveState });
+    var status = d.status === 'reviewed'
+      ? h('button', { text: 'Reviewed ✓  (set back to draft)', onclick: function () { d.status = 'draft'; doSave(); refreshHead(); } })
+      : h('button', { text: 'Mark reviewed', onclick: function () { d.status = 'reviewed'; doSave(); refreshHead(); } });
+    var dl = h('button', { class: 'primary', disabled: !S.fontsReady, text: 'Download PDF', onclick: async function () {
+      dl.disabled = true; await doSave();
+      var r; try { r = await saveFile(fileName(d), pdfBytes(d)); } catch (e) { r = { ok: false, msg: 'The PDF could not be built.' }; }
+      dl.disabled = false; if (!r.ok) { S.edMsg = { kind: 'bad', text: r.msg }; drawMsg(); }
+    } });
+    var redraft = h('button', { disabled: !S.caps.sample && !CFG.noAI, title: S.caps.sample || CFG.noAI ? '' : 'AI drafting is not available in this view', text: CFG.noAI ? 'Reset to registry wording' : 'Re-draft with AI', onclick: function () {
+      confirmClick(redraft, 'Replace my edits?', function () { redraftNow(); });
+    } });
+    var check = h('button', { disabled: !S.caps.mcp || !/^NCT\d{8}$/.test(d.nct) || (d.raw && d.raw.pasted), text: 'Check registry for changes', onclick: function () { checkRegistry(check); } });
+    var del = h('button', { class: 'danger', text: 'Delete', onclick: function () {
+      confirmClick(del, 'Delete this study?', async function () { clearTimeout(S.timers.save); S.timers.save = null; S.cur = null; await removeDoc(d.nct); location.hash = '#library'; });
+    } });
+    fill(ed.head, 
+      h('a', { class: 'btn ghost', href: '#library', text: '← Library' }),
+      h('div', { class: 'grow' }, h('div', { class: 'row' }, h('span', { class: 'mono muted', text: d.nct }), h('span', { class: 'chip ' + (d.status === 'reviewed' ? 'good' : 'accent'), text: d.status === 'reviewed' ? 'Reviewed' : 'Draft' }), ed.save), ed.title),
+      h('div', { class: 'row' }, check, redraft, del, status, dl));
+  }
+  function drawMsg() {
+    if (!ed.msg) return;
+    fill(ed.msg);
+    var m = S.edMsg; if (!m) return;
+    var box = h('div', { class: 'notice' + (m.kind === 'bad' ? ' bad' : ''), style: 'margin:0 0 14px' }, h('span', { class: 'grow', text: m.text }));
+    (m.actions || []).forEach(function (a) { box.appendChild(h('button', { text: a.label, onclick: a.fn })); });
+    box.appendChild(h('button', { class: 'ghost icon', 'aria-label': 'Dismiss', text: '✕', onclick: function () { S.edMsg = null; drawMsg(); } }));
+    ed.msg.appendChild(box);
+  }
+
+  async function redraftNow(rawOverride) {
+    var d = S.cur; if (!d) return;
+    clearTimeout(S.timers.save); S.timers.save = null;
+    S.edMsg = { kind: 'warn', text: CFG.noAI ? 'Rebuilding from the registry text…' : 'Drafting with Claude. This usually takes about a minute.' }; drawMsg();
+    try {
+      var raw = rawOverride || d.raw;
+      if (!raw) {
+        var res = await fetchRegistry([d.nct]);
+        if (!res[0] || !res[0].ok) throw { reg: regErr(res[0] && res[0].error) };
+        raw = E.extractRaw(res[0].study); raw.fetchedAt = nowIso();
+      }
+      var doc = await draftDoc(raw, { fresh: true, source: d.source });
+      if (S.view.name !== 'study' || S.view.nct !== doc.nct) return;
+      S.cur = clone(doc); S.edMsg = { kind: 'warn', text: CFG.noAI ? 'Reset to the registry\'s wording.' : 'New draft ready. Read it against the registry text before marking it reviewed.' };
+      renderStudy();
+    } catch (e) {
+      S.edMsg = { kind: 'bad', text: e && e.reg ? e.reg : (e && e.code && /server|manifest|reauth|mcp|payload|approval|consent|policy|tool_error/.test(e.code) ? mcpMsg(e) : sampleMsg(e)) };
+      drawMsg();
+    }
+  }
+  async function checkRegistry(btn) {
+    var d = S.cur; btn.disabled = true; var label = btn.textContent; btn.textContent = 'Checking…';
+    try {
+      var res = await fetchRegistry([d.nct]), r = res[0];
+      if (!r || !r.ok) throw { reg: regErr(r && r.error) };
+      var raw = E.extractRaw(r.study); raw.fetchedAt = nowIso();
+      var norm = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+      if (!d.raw) {
+        d.raw = raw; doSave(); drawSide();
+        S.edMsg = { kind: 'warn', text: 'Registry text loaded. The Checks tab now compares your summary against it.' };
+      } else if (norm(raw.criteriaText) === norm(d.raw.criteriaText)) {
+        d.raw = raw; delete d.registryChanged; doSave(); drawSide();
+        S.edMsg = { kind: 'warn', text: 'No change to the eligibility criteria. The registry record was last updated ' + (raw.lastUpdate || 'on an unknown date') + '.' };
+      } else {
+        d.registryChanged = raw.lastUpdate || day(nowIso()); doSave();
+        S.edMsg = { kind: 'bad', text: 'The eligibility criteria on the registry have changed (record updated ' + (raw.lastUpdate || 'recently') + '). Your summary is based on the older text.',
+          actions: [{ label: CFG.noAI ? 'Rebuild from the new text (replaces edits)' : 'Re-draft from the new text', fn: function () { delete S.cur.registryChanged; redraftNow(raw); } }] };
+      }
+    } catch (e) { S.edMsg = { kind: 'bad', text: e && e.reg ? e.reg : mcpMsg(e) }; }
+    btn.textContent = label; btn.disabled = false; drawMsg(); refreshHead();
+  }
+
+  function drawForm() {
+    var p = S.cur.page, top = window.scrollY;
+    var hasP2 = (p.sections || []).some(function (x) { return x.page === 2; });
+    var headCard = h('div', { class: 'card stack' },
+      h('div', { class: 'row spread' }, h('h2', { text: 'Page header' }), h('span', { class: 'hint', text: 'Bold: **text**   Italic: *text*   (Ctrl+B, Ctrl+I)' })),
+      h('div', {}, h('label', { class: 'lab', text: 'Title' }), field({ get: function () { return p.title; }, set: function (v) { p.title = v; }, label: 'Title', after: function () { if (ed.title) ed.title.textContent = p.title || S.cur.nct; } })),
+      h('div', {}, h('label', { class: 'lab', text: 'One-line description' }), field({ area: true, get: function () { return p.subtitle; }, set: function (v) { p.subtitle = v; }, label: 'One-line description' })),
+      h('div', {}, h('label', { class: 'lab', text: 'ID line (top right)' }), field({ get: function () { return p.idLine; }, set: function (v) { p.idLine = v; }, label: 'ID line' })),
+      h('div', {}, h('label', { class: 'lab', text: 'Fact strip' }), h('div', { class: 'facts' }, (p.facts || []).map(function (f, i) {
+        return [field({ get: function () { return f.k; }, set: function (v) { f.k = v; }, label: 'Fact label', placeholder: 'Label' }),
+          field({ get: function () { return f.v; }, set: function (v) { f.v = v; }, label: 'Fact value', placeholder: 'Value' }),
+          ib('Remove fact', '✕', function () { p.facts.splice(i, 1); restructure(); })];
+      })), (p.facts || []).length < 6 ? h('div', { class: 'adders', style: 'margin-top:8px' }, h('button', { text: '+ Fact', onclick: function () { p.facts.push({ k: '', v: '' }); restructure(); } })) : null),
+      hasP2 ? h('div', {}, h('label', { class: 'lab', text: 'Page 2 heading (top left)' }), field({ get: function () { return p.kicker2 == null ? 'MEDICATIONS AT A GLANCE' : p.kicker2; }, set: function (v) { p.kicker2 = v; }, label: 'Page 2 heading' })) : null,
+      hasP2 ? h('div', {}, h('label', { class: 'lab', text: 'Page 2 one-line description' }), field({ area: true, get: function () { return p.subtitle2; }, set: function (v) { p.subtitle2 = v; }, label: 'Page 2 description' })) : null);
+
+    var secs = p.sections.map(function (sec, si) { return secCard(sec, si); });
+    var adders = h('div', { class: 'adders' },
+      h('button', { text: '+ Criteria section', onclick: function () { p.sections.push({ id: E.uid(), kind: 'criteria', tone: 'neutral', title: 'NEW SECTION', tag: '', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] }); restructure(); } }),
+      h('button', { text: '+ Text box', onclick: function () { p.sections.push({ id: E.uid(), kind: 'box', tone: 'plain', title: 'NOTES', hidden: false, colBreak: false, rows: [{ text: '' }] }); restructure(); } }),
+      h('button', { text: '+ Medication table', onclick: function () { p.sections.push(E.medsPreset()[0]); restructure(); } }),
+      hasP2 ? null : h('button', { text: '+ Medications page (3 sections on page 2)', onclick: function () { E.medsPreset().forEach(function (x) { p.sections.push(x); }); restructure(); } }));
+    var foot = h('div', { class: 'card stack' },
+      h('div', { class: 'row spread' }, h('h2', { text: 'Footer' }), S.cur.raw ? h('button', { class: 'ghost', text: 'Reset to standard wording', onclick: function () {
+        var crit = E.splitCriteria(S.cur.raw.criteriaText); p.footer = E.defaultFooter(S.cur.raw, crit, E.runChecks(S.cur, crit).missing.length === 0); restructure();
+      } }) : null),
+      field({ area: true, get: function () { return p.footer; }, set: function (v) { p.footer = v; }, label: 'Footer text' }),
+      hasP2 ? h('div', {}, h('label', { class: 'lab', text: 'Page 2 footer' }), field({ area: true, get: function () { return p.footer2 == null ? E.DEFAULT_FOOTER2 : p.footer2; }, set: function (v) { p.footer2 = v; }, label: 'Page 2 footer' })) : null);
+    fill(ed.form, headCard, secs, adders, foot);
+    growAll();
+    requestAnimationFrame(function () {
+      window.scrollTo(0, top);
+      if (S.focusKey) { var el = ed.form.querySelector('[data-k="' + S.focusKey + '"]'); if (el) { el.focus(); try { el.selectionStart = el.selectionEnd = el.value.length; } catch (e) { /* inputs only */ } } S.focusKey = null; }
+    });
+  }
+
+  function secCard(sec, si) {
+    var p = S.cur.page;
+    var listy = sec.kind === 'criteria' || sec.kind === 'meds';
+    var toneCls = listy ? (sec.tone === 'inc' ? 'inc' : sec.tone === 'exc' ? 'exc' : 'neutral') : (sec.tone === 'warn' ? 'warn' : '');
+    var card = h('div', { class: 'sec ' + toneCls + (sec.hidden ? ' off' : '') });
+    var del = ib('Delete section', '✕', function () { confirmClick(del, 'Delete?', function () { p.sections.splice(si, 1); restructure(); }); }, 'danger');
+    card.appendChild(h('div', { class: 'sec-head' },
+      field({ cls: 'title', get: function () { return sec.title; }, set: function (v) { sec.title = v; }, label: 'Section title', placeholder: 'Section title' }),
+      sec.kind === 'meds' ? h('span', { class: 'chip accent', text: 'Medication table' }) : null,
+      listy ? field({ cls: 'tag', get: function () { return sec.tag; }, set: function (v) { sec.tag = v; }, label: 'Section note', placeholder: 'Short note beside the title' }) : null,
+      ib('Move section up', '↑', function () { if (move(p.sections, si, -1)) restructure(); }),
+      ib('Move section down', '↓', function () { if (move(p.sections, si, 1)) restructure(); }), del));
+    var show = h('input', { type: 'checkbox', checked: !sec.hidden, onchange: function () { sec.hidden = !show.checked; card.classList.toggle('off', sec.hidden); touch(); } });
+    var brk = h('input', { type: 'checkbox', checked: !!sec.colBreak, onchange: function () { sec.colBreak = brk.checked; touch(); } });
+    var tones = listy ? [['inc', 'Green'], ['exc', 'Red'], ['neutral', 'Blue']] : [['plain', 'Grey'], ['warn', 'Yellow']];
+    var pg = h('select', { 'aria-label': 'Page', onchange: function () { if (pg.value === '2') sec.page = 2; else delete sec.page; restructure(); } },
+      h('option', { value: '1', selected: sec.page !== 2, text: 'Page 1' }), h('option', { value: '2', selected: sec.page === 2, text: 'Page 2' }));
+    var sel = h('select', { 'aria-label': 'Section colour', onchange: function () { sec.tone = sel.value; restructure(); } }, tones.map(function (t) { return h('option', { value: t[0], selected: (sec.tone || tones[0][0]) === t[0], text: t[1] }); }));
+    card.appendChild(h('div', { class: 'sec-opts' }, h('label', {}, show, 'Show on PDF'), h('label', {}, brk, 'Start at top of right column'), h('label', {}, 'Colour ', sel), h('label', {}, 'Goes on ', pg)));
+
+    var body = h('div', { class: 'sec-body' });
+    if (sec.kind === 'meds') medsBody(sec, si, body);
+    else if (sec.kind === 'criteria') {
+      sec.groups = sec.groups || [];
+      sec.groups.forEach(function (g, gi) {
+        g.items = g.items || [];
+        var gdel = ib('Delete group', '✕', function () { confirmClick(gdel, 'Delete?', function () { sec.groups.splice(gi, 1); restructure(); }); }, 'danger');
+        var grp = h('div', { class: 'grp' }, h('div', { class: 'grp-head' },
+          field({ get: function () { return g.heading; }, set: function (v) { g.heading = v; }, label: 'Group heading', placeholder: 'Group heading (optional)' }),
+          h('div', { class: 'tools' }, ib('Move group up', '↑', function () { if (move(sec.groups, gi, -1)) restructure(); }), ib('Move group down', '↓', function () { if (move(sec.groups, gi, 1)) restructure(); }), gdel)));
+        g.items.forEach(function (it, ii) {
+          it.subs = it.subs || [];
+          var key = si + '.' + gi + '.' + ii;
+          grp.appendChild(h('div', { class: 'it' },
+            h('span', { class: 'src', title: 'Registry criteria this line covers', text: (it.src || []).join(' ') }),
+            field({ area: true, key: key, get: function () { return it.text; }, set: function (v) { it.text = v; }, label: 'Criterion', placeholder: 'Criterion',
+              onEnter: function () { g.items.splice(ii + 1, 0, { text: '', subs: [], src: [] }); restructure(si + '.' + gi + '.' + (ii + 1)); },
+              onEmptyBack: function () { if (it.subs.length) return; g.items.splice(ii, 1); restructure(ii > 0 ? si + '.' + gi + '.' + (ii - 1) : null); } }),
+            h('div', { class: 'tools' },
+              ib('Move up', '↑', function () { if (move(g.items, ii, -1)) restructure(); }),
+              ib('Move down', '↓', function () { if (move(g.items, ii, 1)) restructure(); }),
+              ib('Add sub-point', '↳', function () { it.subs.push(''); restructure(key + '.' + (it.subs.length - 1)); }),
+              ib('Delete criterion', '✕', function () { g.items.splice(ii, 1); restructure(); }))));
+          it.subs.forEach(function (sub, ki) {
+            grp.appendChild(h('div', { class: 'it sub' },
+              field({ area: true, key: key + '.' + ki, get: function () { return it.subs[ki]; }, set: function (v) { it.subs[ki] = v; }, label: 'Sub-point', placeholder: 'Sub-point',
+                onEnter: function () { it.subs.splice(ki + 1, 0, ''); restructure(key + '.' + (ki + 1)); },
+                onEmptyBack: function () { it.subs.splice(ki, 1); restructure(ki > 0 ? key + '.' + (ki - 1) : key); } }),
+              h('div', { class: 'tools' }, ib('Delete sub-point', '✕', function () { it.subs.splice(ki, 1); restructure(); }))));
+          });
+        });
+        grp.appendChild(h('div', { class: 'adders' }, h('button', { text: '+ Criterion', onclick: function () { g.items.push({ text: '', subs: [], src: [] }); restructure(si + '.' + gi + '.' + (g.items.length - 1)); } })));
+        body.appendChild(grp);
+      });
+      body.appendChild(h('div', { class: 'adders' }, h('button', { text: '+ Group', onclick: function () { sec.groups.push({ heading: '', items: [{ text: '', subs: [], src: [] }] }); restructure(si + '.' + (sec.groups.length - 1) + '.0'); } })));
+    } else {
+      sec.rows = sec.rows || [];
+      sec.rows.forEach(function (r, ri) {
+        var key = si + '.r' + ri;
+        body.appendChild(h('div', { class: 'it' },
+          field({ area: true, key: key, get: function () { return r.text; }, set: function (v) { r.text = v; }, label: 'Line', placeholder: sec.mine ? 'Your own notes for this study: payout, site contacts, screening tips…' : 'Line of text',
+            onEnter: function () { sec.rows.splice(ri + 1, 0, { text: '' }); restructure(si + '.r' + (ri + 1)); },
+            onEmptyBack: function () { if (sec.rows.length < 2) return; sec.rows.splice(ri, 1); restructure(si + '.r' + Math.max(0, ri - 1)); } }),
+          h('div', { class: 'tools' },
+            ib('Move up', '↑', function () { if (move(sec.rows, ri, -1)) restructure(); }),
+            ib('Move down', '↓', function () { if (move(sec.rows, ri, 1)) restructure(); }),
+            ib('Delete line', '✕', function () { sec.rows.splice(ri, 1); if (!sec.rows.length) sec.rows.push({ text: '' }); restructure(); }))));
+      });
+      body.appendChild(h('div', { class: 'adders' }, h('button', { text: '+ Line', onclick: function () { sec.rows.push({ text: '' }); restructure(si + '.r' + (sec.rows.length - 1)); } })));
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  function medsBody(sec, si, body) {
+    sec.rows = sec.rows || []; sec.cols = sec.cols || ['Drug (brand)', 'Adult, mg/day', 'Over 65, mg/day'];
+    var ui = S.medUi;
+    var showRule = h('input', { type: 'checkbox', checked: sec.showRule !== false, onchange: function () { sec.showRule = showRule.checked; touch(); } });
+    body.appendChild(h('div', {}, h('label', { class: 'lab', style: 'display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:12.5px' }, showRule, 'Print this rule above the table'),
+      field({ area: true, get: function () { return sec.rule; }, set: function (v) { sec.rule = v; }, label: 'Rule above the table', placeholder: 'For example: Not on this list = DNQ.' })));
+    var grid = h('div', { class: 'medgrid' });
+    ['Drug column heading', 'First dose column heading', 'Second dose column heading (blank to hide)'].forEach(function (lab, ci) {
+      var el = field({ cls: 'colhead', get: function () { return sec.cols[ci]; }, set: function (v) { sec.cols[ci] = v; }, label: lab, placeholder: ci === 2 ? 'Second dose column (optional)' : 'Column heading' });
+      if (ci === 0) el.style.gridColumn = 'span 2';
+      grid.appendChild(el);
+    });
+    grid.appendChild(h('span', {}));
+    sec.rows.forEach(function (r, ri) {
+      var key = si + '.m' + ri;
+      function cell(prop, lab, ph, k) {
+        return field({ key: k, get: function () { return r[prop]; }, set: function (v) { r[prop] = v; }, label: lab, placeholder: ph,
+          onEnter: function () { sec.rows.splice(ri + 1, 0, { drug: '', brand: '', d1: '', d2: '' }); restructure(si + '.m' + (ri + 1)); } });
+      }
+      var drug = cell('drug', 'Drug', 'Drug', key); drug.style.fontWeight = '600';
+      add(grid, [drug, cell('brand', 'Brand', 'Brand'), cell('d1', 'Dose', 'Dose'), cell('d2', 'Second dose', 'Dose'),
+        h('div', { class: 'tools', style: 'display:flex;gap:2px' },
+          ib('Move up', '↑', function () { if (move(sec.rows, ri, -1)) restructure(); }),
+          ib('Move down', '↓', function () { if (move(sec.rows, ri, 1)) restructure(); }),
+          ib('Delete medication', '✕', function () { sec.rows.splice(ri, 1); restructure(); }))]);
+    });
+    body.appendChild(grid);
+    body.appendChild(h('div', {}, h('label', { class: 'lab', text: 'Footnote under the table' }), field({ area: true, get: function () { return sec.footnote; }, set: function (v) { sec.footnote = v; }, label: 'Footnote' })));
+    function toggle(which) { return function () { var on = ui[which] === sec.id; S.medUi = {}; if (!on) S.medUi[which] = sec.id; drawForm(); }; }
+    body.appendChild(h('div', { class: 'adders' },
+      h('button', { text: '+ Medication', onclick: function () { sec.rows.push({ drug: '', brand: '', d1: '', d2: '' }); restructure(si + '.m' + (sec.rows.length - 1)); } }),
+      h('button', { text: 'Paste rows from a spreadsheet', onclick: toggle('paste') }),
+      h('button', { text: 'Load a saved list', onclick: toggle('load') }),
+      h('button', { text: 'Save as a reusable list', onclick: toggle('save') })));
+    var msg = h('div', { class: 'small', role: 'status', style: 'color:var(--muted)' });
+    if (ui.paste === sec.id) {
+      var ta = h('textarea', { class: 'tall', rows: '5', 'aria-label': 'Rows to paste', placeholder: 'One medication per line. Copy cells straight from a spreadsheet:\nDrug   Brand   Adult dose   Over-65 dose\nSertraline (Zoloft)   50-200   50-200' });
+      var take = function (replace) { return function () {
+        var rows = parseMedRows(ta.value);
+        if (!rows.length) { msg.textContent = 'No rows found. Put one medication per line.'; return; }
+        if (replace) sec.rows = rows; else sec.rows = sec.rows.filter(function (r) { return String(r.drug || '').trim(); }).concat(rows);
+        S.medUi = {}; restructure();
+      }; };
+      var repl = h('button', { text: 'Replace all rows', onclick: function () { confirmClick(repl, 'Replace the current rows?', take(true)); } });
+      body.appendChild(h('div', { class: 'stack', style: 'gap:8px' }, ta, h('div', { class: 'row' }, h('button', { class: 'primary', text: 'Add these rows', onclick: take(false) }), repl, msg)));
+    } else if (ui.load === sec.id) {
+      var ids = Array.from(S.medlists.keys()).sort(function (a, b) { return S.medlists.get(a).name.localeCompare(S.medlists.get(b).name); });
+      if (!ids.length) body.appendChild(h('div', { class: 'small muted', text: S.caps.db ? 'No saved lists yet. Fill in a table, then choose "Save as a reusable list".' : 'Saved lists are not available in this view.' }));
+      else {
+        var pick = h('select', { 'aria-label': 'Saved list' }, ids.map(function (id) { var l = S.medlists.get(id); return h('option', { value: id, text: l.name + ' (' + plural(l.rows.length, 'medication') + ')' }); }));
+        var go = h('button', { class: 'primary', text: 'Load into this table', onclick: function () { confirmClick(go, 'Replace the current rows?', function () {
+          var l = clone(S.medlists.get(pick.value)); if (!l) return;
+          sec.rows = l.rows; sec.cols = l.cols || sec.cols; sec.footnote = l.footnote || ''; if (l.rule != null) sec.rule = l.rule;
+          S.medUi = {}; restructure();
+        }); } });
+        var rm = h('button', { class: 'danger', text: 'Delete this saved list', onclick: function () { confirmClick(rm, 'Delete it for everyone?', function () { S.caps.db.doc('medlists/' + pick.value).delete().catch(function () { msg.textContent = 'Could not delete the list.'; }); }); } });
+        body.appendChild(h('div', { class: 'row' }, pick, go, rm, msg));
+      }
+    } else if (ui.save === sec.id) {
+      var nm = h('input', { type: 'text', 'aria-label': 'List name', placeholder: 'Name, for example: MDD target doses (PARADIGM)', style: 'max-width:380px' });
+      var sv = h('button', { class: 'primary', text: 'Save list', disabled: !S.caps.db, onclick: async function () {
+        var name = nm.value.trim(), rows = sec.rows.filter(function (r) { return String(r.drug || '').trim(); });
+        if (!name) { msg.textContent = 'Give the list a name.'; return; }
+        if (!rows.length) { msg.textContent = 'Add at least one medication first.'; return; }
+        var id = slug(name).toLowerCase() || E.uid();
+        try { await S.caps.db.doc('medlists/' + id).set({ name: name, savedAt: nowIso(), cols: clone(sec.cols), rows: clone(rows), rule: sec.rule || '', footnote: sec.footnote || '' }); S.medUi = {}; drawForm(); }
+        catch (e) { msg.textContent = 'The list could not be saved. You may have view-only access.'; }
+      } });
+      body.appendChild(h('div', { class: 'row' }, nm, sv, msg));
+      body.appendChild(h('div', { class: 'small muted', text: 'Saved lists can be loaded into a medication table on any study. Saving under an existing name replaces that list.' }));
+    }
+  }
+
+  function drawSideShell() {
+    ed.tabs = h('div', { class: 'tabs', role: 'tablist' });
+    ed.fit = h('span', { class: 'fit' });
+    ed.body = h('div', { class: 'side-body' });
+    fill(ed.side, h('div', { class: 'row spread' }, ed.tabs, ed.fit), ed.body);
+  }
+  function drawSide() {
+    if (!ed.body || !S.cur) return;
+    var chk = E.runChecks(S.cur), issues = chk.ready ? chk.missing.length + chk.numbers.length : 0;
+    var defs = [['preview', 'Preview'], ['registry', 'Registry text'], ['checks', 'Checks' + (chk.ready ? (issues ? ' (' + issues + ')' : ' ✓') : '')]];
+    fill(ed.tabs, defs.map(function (t) {
+      return h('button', { role: 'tab', 'aria-selected': S.tab === t[0] ? 'true' : 'false', text: t[1], onclick: function () { S.tab = t[0]; ed.canv = null; drawSide(); } });
+    }));
+    var res = null;
+    if (S.fontsReady) {
+      res = E.layout(S.cur.page, S.meas);
+      var zoom = h('button', { class: 'ghost', text: S.zoom === 'width' ? 'Fit whole page' : 'Fit width', onclick: function () { S.zoom = S.zoom === 'width' ? 'page' : 'width'; ed.canv = null; drawSide(); } });
+      var pts = res.bodyPts.join(' / ');
+      fill(ed.fit, S.tab === 'preview' ? zoom : null, res.overflow ? h('span', { class: 'chip warn', text: 'Runs to ' + res.pageCount + ' pages, ' + (res.pageCount - res.logical) + ' more than planned. Hide a section or trim text.' }) : res.clipped ? h('span', { class: 'chip bad', text: 'A box is taller than the column and is cut off' }) : h('span', { text: plural(res.pageCount, 'page') + ' · body text ' + pts + ' pt' }));
+    } else ed.fit.textContent = 'Loading PDF engine…';
+    if (S.tab === 'preview') {
+      if (!res) { fill(ed.body, h('div', { class: 'paper-wrap muted', text: 'Preparing the preview…' })); ed.canv = null; return; }
+      if (!ed.canv || ed.canv.length !== res.pageCount || !ed.canv[0].isConnected) {
+        ed.canv = res.pages.map(function (_, i) { return h('canvas', { width: String(E.PW * 2), height: String(E.PH * 2), role: 'img', 'aria-label': 'PDF preview, page ' + (i + 1) }); });
+        fill(ed.body, h('div', { class: 'paper-wrap' + (S.zoom === 'page' ? ' whole' : '') }, ed.canv));
+      }
+      res.pages.forEach(function (ops, i) { E.renderCanvas(ed.canv[i].getContext('2d'), ops, 2, FAMILY); });
+    } else if (S.tab === 'registry') fill(ed.body, registryPane(chk));
+    else fill(ed.body, checksPane(chk));
+  }
+  function registryPane(chk) {
+    var d = S.cur, raw = d.raw;
+    if (!raw) return h('div', { class: 'reg' }, h('div', { class: 'muted', text: S.caps.mcp ? 'Loading the registry text…' : 'The registry text for this study is not stored. Use "Check registry for changes" when the Supabase connector is available.' }));
+    var crit = E.splitCriteria(raw.criteriaText), miss = {};
+    chk.missing.forEach(function (m) { miss[m.id] = 1; });
+    function list(title, arr) {
+      if (!arr.length) return null;
+      return [h('h3', { text: title + ' (' + arr.length + ')' }), h('ol', {}, arr.map(function (c) { return h('li', { class: miss[c.id] ? 'miss' : '' }, h('span', { class: 'id', text: c.id }), h('span', { text: c.text })); }))];
+    }
+    var meta = [raw.sponsor, E.phaseLabel(raw.phases), raw.overallStatus ? E.titleCase(raw.overallStatus) : '', raw.lastUpdate ? 'updated ' + raw.lastUpdate : ''].filter(Boolean).join('  ·  ');
+    return h('div', { class: 'reg' },
+      h('div', {}, h('div', { style: 'font-weight:600', text: raw.briefTitle || d.nct }), h('div', { class: 'small muted', text: meta }),
+        raw.pasted ? h('div', { class: 'small muted', text: 'Pasted by hand.' }) : h('a', { class: 'small', href: 'https://clinicaltrials.gov/study/' + d.nct, text: 'Open on ClinicalTrials.gov' })),
+      list('Inclusion criteria', crit.inc), list('Exclusion criteria', crit.exc), list('Criteria (not separated by the registry)', crit.oth));
+  }
+  function checksPane(chk) {
+    if (!chk.ready) return h('div', { class: 'reg' }, h('div', { class: 'muted', text: 'Checks need the registry text, which is not loaded for this study yet.' }));
+    function line(label, got, total) {
+      if (!total) return null;
+      return h('div', { class: 'chk-line' }, h('span', { class: 'chip ' + (got === total ? 'good' : 'bad'), text: got + ' of ' + total }), h('span', { text: label + ' covered by the summary' }));
+    }
+    return h('div', { class: 'reg' },
+      h('h3', { text: 'Coverage' }),
+      line('registry inclusion criteria', chk.incCovered, chk.incTotal), line('registry exclusion criteria', chk.excCovered, chk.excTotal), line('registry criteria', chk.othCovered, chk.othTotal),
+      chk.missing.length ? [h('h3', { text: 'Registry criteria with no line in the summary' }), h('ul', { class: 'chk-list' }, chk.missing.map(function (m) { return h('li', {}, h('span', { class: 'mono', text: m.id + '  ' }), m.text); }))] : null,
+      h('h3', { text: 'Numbers' }),
+      chk.numbers.length ? h('ul', { class: 'chk-list' }, chk.numbers.map(function (n) { return h('li', {}, h('span', { class: 'mono', text: n.id + '  ' }), 'The registry text has "' + n.tok + '" but the summary line for it does not: ' + n.text); }))
+        : h('div', { class: 'chk-line' }, h('span', { class: 'chip good', text: 'Match' }), h('span', { text: 'Every number in the registry criteria appears in the summary line that covers it.' })),
+      chk.unmapped ? h('div', { class: 'small muted', text: plural(chk.unmapped, 'line') + ' in the summary ' + (chk.unmapped === 1 ? 'has' : 'have') + ' no registry source because you added ' + (chk.unmapped === 1 ? 'it' : 'them') + ' by hand.' }) : null,
+      h('div', { class: 'small muted', text: 'These checks catch dropped criteria and dropped numbers. They do not judge wording, so read the summary against the Registry text tab before marking a study reviewed.' }));
+  }
+
+  /* ---------- boot ---------- */
+
+  /* Courtesy password screen. It keeps casual visitors out; it is not real access control (that is the share settings). */
+  var PASS_HASH = 4693961853503629, PASS_KEY = 'eop-unlock';
+  function passHash(str) {
+    var h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7;
+    for (var i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function isUnlocked() { if (CFG.unlocked) return CFG.unlocked(); try { return localStorage.getItem(PASS_KEY) === String(PASS_HASH); } catch (e) { return false; } }
+  function showGate() {
+    document.querySelector('.nav').style.visibility = 'hidden';
+    var err = h('div', { class: 'small', role: 'alert', style: 'color:var(--bad);min-height:1.4em' });
+    var input = h('input', { type: 'password', id: 'gate-pass', autocomplete: 'current-password', 'aria-label': 'Password', placeholder: 'Password' });
+    var form = h('form', { class: 'stack', onsubmit: async function (ev) {
+      ev.preventDefault();
+      if (CFG.gate) {
+        err.style.color = 'var(--muted)'; err.textContent = 'Checking…';
+        var res = await CFG.gate(input.value);
+        err.style.color = 'var(--bad)';
+        if (res === true) { document.querySelector('.nav').style.visibility = ''; start(); }
+        else { err.textContent = res === false ? 'That password is not right.' : 'The server could not be reached. Try again in a moment.'; input.select(); }
+        return;
+      }
+      if (passHash(input.value) === PASS_HASH) {
+        try { localStorage.setItem(PASS_KEY, String(PASS_HASH)); } catch (e) { /* asked again next visit */ }
+        document.querySelector('.nav').style.visibility = '';
+        start();
+      } else { err.textContent = 'That password is not right.'; input.select(); }
+    } }, input, h('button', { class: 'primary', type: 'submit', text: 'Unlock' }), err);
+    fill(app, h('div', { class: 'card gate' }, h('h1', { text: 'Enter the password' }), h('p', { class: 'muted', text: 'This library of clinical trial eligibility one-pagers is password protected.' }), form));
+    input.focus();
+  }
+  function start() {
+    window.addEventListener('hashchange', route);
+    window.addEventListener('resize', function () { clearTimeout(S.timers.rs); S.timers.rs = setTimeout(growAll, 150); });
+    window.addEventListener('pagehide', flushSave);
+    var host = window.claude && typeof window.claude.use === 'function' ? window.claude : null;
+    S.hosted = !!host;
+    route();
+    loadFonts();
+    if (!host) {
+      S.libLoaded = true;
+      notice('host', 'warn', 'Preview copy.', 'This page is open outside Claude, so nothing is saved, and registry fetch and AI drafting are off.');
+      render();
+    } else {
+      host.use('db').then(function (db) {
+        S.caps.db = db;
+        if (db) { subscribe(); subscribeRequests(); subscribeMedLists(); }
+        else { S.libLoaded = true; notice('db', 'warn', 'Library storage is off in this view.', 'Studies you add will not be kept. Open the page in Claude while signed in.'); render(); }
+      });
+      host.use('downloads').then(function (v) { S.caps.downloads = v; });
+      host.use('sample').then(function (v) { S.caps.sample = v; if (S.view.name === 'study') refreshHead(); });
+      host.use('mcp').then(function (v) {
+        S.caps.mcp = v; S.mcpKnown = true;
+        if (S.view.name === 'study' && S.cur) { refreshHead(); ensureRaw(); }
+        else if (S.view.name === 'add') renderAdd(); else if (S.view.name === 'library') renderLibrary();
+      });
+      host.use('user').then(function (u) {
+        if (!u || typeof u.can !== 'function') return;
+        Promise.resolve(u.can('data.write')).then(function (v) { if (v === true || v === false) { S.canWrite = v; if (v === false) viewOnly(); } }).catch(function () { /* unknown: writes are tried and handled */ });
+      }).catch(function () { /* optional */ });
+    }
+  }
+  if (isUnlocked()) start(); else showGate();
+  window.__nct = { S: S };
+})();
+
+</script>
+</body>
+</html>
