@@ -171,6 +171,11 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
 .grp-head .tools { display: flex; gap: 2px; opacity: .55; }
 .adders { display: flex; gap: 8px; flex-wrap: wrap; }
 .adders button { font-size: 12.5px; padding: 4px 10px; color: var(--muted); border-style: dashed; }
+.shots { border-color: var(--accent); margin-bottom: 14px; }
+.shot-group { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
+.shot-group h3 { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.shot-item { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: 13px; cursor: pointer; }
+.shot-item input { margin-top: 3px; }
 .medgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr) auto; gap: 6px; align-items: center; }
 .medgrid .colhead { font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
 .medgrid .tools { opacity: .55; } .medgrid .tools:hover, .medgrid .tools:focus-within { opacity: 1; }
@@ -736,6 +741,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     if (sec.kind === 'box') return sec.tone === 'warn' ? { fg: C.warn, bg: C.warnBg } : { fg: C.mute, bg: C.plainBg };
     if (sec.tone === 'inc') return { fg: C.inc, bg: C.incBg };
     if (sec.tone === 'exc') return { fg: C.exc, bg: C.excBg };
+    if (sec.tone === 'flag') return { fg: C.warn, bg: C.warnBg };
     return { fg: C.neu, bg: C.neuBg };
   }
 
@@ -798,7 +804,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     var blocks = [], body = BASE_BODY * s;
     (page.sections || []).forEach(function (sec) {
       if (sec.hidden) return;
-      if (((sec.page === 2) ? 2 : 1) !== (pageNo || 1)) return;
+      if ((sec.page >= 2 ? sec.page : 1) !== (pageNo || 1)) return;
       if (sec.kind === 'meds') { medsBlocks(sec, s, meas, blocks); return; }
       var tn = toneOf(sec);
       if (sec.kind === 'criteria') {
@@ -870,10 +876,11 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     return { cols: cols, used: used };
   }
 
+  var DEFAULT_KICKER = { 2: 'MEDICATIONS AT A GLANCE', 3: 'SCREENER NOTES' };
   var DEFAULT_FOOTER2 = '**Source:** sponsor protocol and sponsor clarifications, entered by hand. Not from ClinicalTrials.gov. Quick reference only: the protocol governs and the site Investigator decides final eligibility.';
   function chrome(page, meas, pageNo, label) {
-    var ops = [], W = PW - 2 * M, top = M, p2 = pageNo === 2;
-    ops.push({ t: 'text', x: M, y: top + 6, s: p2 ? str(page.kicker2 || 'MEDICATIONS AT A GLANCE') : str(page.kicker || 'ELIGIBILITY AT A GLANCE'), f: 'b', z: 7.5, c: C.mute });
+    var ops = [], W = PW - 2 * M, top = M, p2 = pageNo >= 2;
+    ops.push({ t: 'text', x: M, y: top + 6, s: p2 ? str(page['kicker' + pageNo] || DEFAULT_KICKER[pageNo] || 'NOTES') : str(page.kicker || 'ELIGIBILITY AT A GLANCE'), f: 'b', z: 7.5, c: C.mute });
     var idl = (str(page.idLine).trim() + (label || '')).trim();
     if (idl) ops.push({ t: 'text', x: PW - M - meas(idl, 'b') * 7.5, y: top + 6, s: idl, f: 'b', z: 7.5, c: C.mute });
     var title = str(page.title).trim() || 'Untitled study', tz = 17;
@@ -881,7 +888,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     var tp = para(title, { w: W, size: tz, lead: tz * 1.14, color: C.ink, allBold: true }, meas);
     ops = ops.concat(shift(tp.ops, M, top + 12));
     var y = top + 12 + tp.h + 1.5;
-    var sub = p2 ? str(page.subtitle2).trim() : str(page.subtitle).trim();
+    var sub = p2 ? str(page['subtitle' + pageNo]).trim() : str(page.subtitle).trim();
     if (sub) {
       var sp = para(sub, { w: W, size: 8.6, lead: 11, color: C.mute }, meas);
       ops = ops.concat(shift(sp.ops, M, y)); y += sp.h;
@@ -904,7 +911,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
       y += 28;
     }
     var bodyTop = y + 16, bodyBottom = PH - M;
-    var foot = p2 ? (page.footer2 == null ? DEFAULT_FOOTER2 : str(page.footer2).trim()) : str(page.footer).trim();
+    var foot = p2 ? (page['footer' + pageNo] == null ? DEFAULT_FOOTER2 : str(page['footer' + pageNo]).trim()) : str(page.footer).trim();
     if (foot) {
       var fp = para(foot, { w: W, size: 6.9, lead: 8.5, color: C.mute }, meas);
       var fy = PH - M - fp.h + 2;
@@ -944,11 +951,12 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     }
     return { pages: pages, scale: best.s, clipped: Math.max.apply(null, best.p.used) > colH + 0.5, empty: best.bl.length === 0 };
   }
-  function hasPage2(page, meas) { return buildBlocks(page, 1, meas, 2).length > 0; }
+  function pagesUsed(page, meas) {
+    return [1].concat([2, 3].filter(function (n) { return buildBlocks(page, 1, meas, n).length > 0; }));
+  }
   function layout(page, meas) {
-    var two = hasPage2(page, meas);
-    var parts = [layoutOne(page, meas, 1, two ? '  ·  Page 1 of 2' : '')];
-    if (two) parts.push(layoutOne(page, meas, 2, '  ·  Page 2 of 2'));
+    var nums = pagesUsed(page, meas);
+    var parts = nums.map(function (n, i) { return layoutOne(page, meas, n, nums.length > 1 ? '  ·  Page ' + (i + 1) + ' of ' + nums.length : ''); });
     var pages = [];
     parts.forEach(function (r) { pages = pages.concat(r.pages); });
     var pts = parts.map(function (r) { return Math.round(BASE_BODY * r.scale * 10) / 10; });
@@ -959,13 +967,19 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     };
   }
 
+  function notesPreset() {
+    function sec(role, tone, title, tag) {
+      return { id: uid(), kind: 'criteria', tone: tone, page: 3, role: role, manual: true, title: title, tag: tag, hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] };
+    }
+    return [sec('dnq', 'exc', 'QUICK DNQ CHECKS', 'Any one = DNQ'), sec('flags', 'flag', 'FLAGS FOR SITE AND PI', 'Add to the internal note'), sec('qa', 'neutral', 'SPONSOR CLARIFICATIONS', 'Medical monitor answers')];
+  }
   function medsPreset() {
     return [
       { id: uid(), kind: 'meds', tone: 'inc', page: 2, title: 'PERMITTED MEDICATIONS', tag: 'Must be on ONE of these, at target dose', hidden: false, colBreak: false,
         showRule: true, rule: '**Not on this list = DNQ.** Below the target dose, or on it for less than **4 weeks** = DNQ.',
         cols: ['Drug (brand)', 'Adult, mg/day', 'Over 65, mg/day'], rows: [{ drug: '', brand: '', d1: '', d2: '' }], footnote: '' },
-      { id: uid(), kind: 'criteria', tone: 'exc', page: 2, title: 'EXCLUDED MEDICATIONS', tag: 'Currently taking ANY = DNQ', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] },
-      { id: uid(), kind: 'criteria', tone: 'neutral', page: 2, title: 'OTHER PERMITTED MEDICATIONS', tag: 'Allowed alongside the study', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] }
+      { id: uid(), kind: 'criteria', tone: 'exc', page: 2, role: 'medx', title: 'EXCLUDED MEDICATIONS', tag: 'Currently taking ANY = DNQ', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] },
+      { id: uid(), kind: 'criteria', tone: 'neutral', page: 2, role: 'medok', title: 'OTHER PERMITTED MEDICATIONS', tag: 'Allowed alongside the study', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] }
     ];
   }
 
@@ -1025,7 +1039,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     unesc: unesc, phaseLabel: phaseLabel, ageLabel: ageLabel, sexLabel: sexLabel, titleCase: titleCase,
     extractRaw: extractRaw, splitCriteria: splitCriteria, buildPrompt: buildPrompt,
     draftToPage: draftToPage, verbatimPage: verbatimPage, defaultFooter: defaultFooter, baseFacts: baseFacts, idLine: idLine,
-    runChecks: runChecks, numTokens: numTokens, parseRich: parseRich, uid: uid, medsPreset: medsPreset, DEFAULT_FOOTER2: DEFAULT_FOOTER2,
+    runChecks: runChecks, numTokens: numTokens, parseRich: parseRich, uid: uid, medsPreset: medsPreset, notesPreset: notesPreset, DEFAULT_FOOTER2: DEFAULT_FOOTER2, DEFAULT_KICKER: DEFAULT_KICKER,
     layout: layout, registerFonts: registerFonts, makeMeasurer: makeMeasurer, renderPdf: renderPdf, renderCanvas: renderCanvas
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1044,7 +1058,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     lib: new Map(), libLoaded: false, writes: {},
     view: { name: 'library' }, cur: null, tab: 'preview', sel: new Set(), q: '',
     queue: [], running: 0, fonts: null, meas: null, fontsReady: false,
-    notices: {}, edMsg: null, saveState: '', timers: {}, focusKey: null, rawTried: new Set(), zoom: 'width', requests: new Map(), localOnly: new Map(), canWrite: null, medlists: new Map(), medUi: {}
+    notices: {}, edMsg: null, saveState: '', timers: {}, focusKey: null, rawTried: new Set(), zoom: 'width', requests: new Map(), localOnly: new Map(), canWrite: null, medlists: new Map(), medUi: {}, shots: null, imgLimits: null
   };
   var app = document.getElementById('app');
 
@@ -1373,8 +1387,15 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
       var at = page.sections.findIndex(function (s) { return s.mine; });
       if (mine && at >= 0) page.sections[at] = clone(mine);
       /* sections added by hand (medication tables, anything on page 2) survive a re-draft */
-      (old.page.sections || []).forEach(function (s) { if (!s.mine && (s.kind === 'meds' || s.page === 2 || s.manual)) page.sections.push(clone(s)); });
-      ['kicker2', 'subtitle2', 'footer2'].forEach(function (k) { if (old.page[k] != null) page[k] = old.page[k]; });
+      (old.page.sections || []).forEach(function (s) { if (!s.mine && (s.kind === 'meds' || s.page >= 2 || s.manual)) page.sections.push(clone(s)); });
+      ['kicker2', 'subtitle2', 'footer2', 'kicker3', 'subtitle3', 'footer3'].forEach(function (k) { if (old.page[k] != null) page[k] = old.page[k]; });
+      /* lines added by hand or from screenshots to the page-1 lists */
+      (old.page.sections || []).forEach(function (os) {
+        if (os.kind !== 'criteria' || os.page >= 2 || os.manual) return;
+        var keep = (os.groups || []).filter(function (g) { return g.manual; });
+        var into = page.sections.find(function (ns) { return ns.kind === 'criteria' && !(ns.page >= 2) && ns.tone === os.tone; });
+        if (keep.length && into) keep.forEach(function (g) { into.groups.push(clone(g)); });
+      });
     }
     var doc = { nct: raw.nct, status: 'draft', draftedBy: by, source: raw.pasted ? 'paste' : (opts.source || 'registry'), createdAt: (old && old.createdAt) || nowIso(), raw: raw, page: page };
     stamp(doc); await putDoc(doc);
@@ -1492,7 +1513,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
   function route() {
     var hsh = (location.hash || '').replace(/^#/, '');
     flushSave();
-    S.cur = null; S.edMsg = null;
+    S.cur = null; S.edMsg = null; if (S.shots && S.shots.ctl) S.shots.ctl.abort(); S.shots = null;
     if (hsh === 'add') S.view = { name: 'add' };
     else if (/^s-[A-Za-z0-9\-]+$/.test(hsh)) S.view = { name: 'study', nct: hsh.slice(2).toUpperCase() };
     else S.view = { name: 'library' };
@@ -1728,7 +1749,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     var have = {};
     (doc.page.sections || []).forEach(function (s) { have[s.id] = 1; });
     (doc.pendingSections || []).forEach(function (s) { if (s && !have[s.id]) doc.page.sections.push(s); });
-    Object.keys(doc.pendingPage || {}).forEach(function (k) { if (/^(kicker2|subtitle2|footer2)$/.test(k) && doc.page[k] == null) doc.page[k] = doc.pendingPage[k]; });
+    Object.keys(doc.pendingPage || {}).forEach(function (k) { if (/^(kicker|subtitle|footer)[23]$/.test(k) && doc.page[k] == null) doc.page[k] = doc.pendingPage[k]; });
     delete doc.pendingSections; delete doc.pendingPage;
     return true;
   }
@@ -1770,9 +1791,11 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     ed = {};
     ed.head = h('div', { class: 'ed-head' });
     ed.msg = h('div');
+    ed.shots = h('div');
     ed.form = h('div', { class: 'ed-form' });
     ed.side = h('div', { class: 'ed-side' });
-    fill(app, ed.head, ed.msg, h('div', { class: 'ed-grid' }, ed.form, ed.side));
+    fill(app, ed.head, ed.msg, ed.shots, h('div', { class: 'ed-grid' }, ed.form, ed.side));
+    drawShots();
     refreshHead(); drawForm(); drawSideShell(); drawSide(); drawMsg();
     ensureRaw();
   }
@@ -1790,6 +1813,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
       var r; try { r = await saveFile(fileName(d), pdfBytes(d)); } catch (e) { r = { ok: false, msg: 'The PDF could not be built.' }; }
       dl.disabled = false; if (!r.ok) { S.edMsg = { kind: 'bad', text: r.msg }; drawMsg(); }
     } });
+    var shots = S.caps.sample && S.imgLimits ? h('button', { text: 'Add from screenshots', onclick: function () { S.shots = S.shots ? null : { files: [], busy: false, err: '', sug: null }; drawShots(); if (S.shots) window.scrollTo(0, 0); } }) : null;
     var redraft = h('button', { disabled: !S.caps.sample && !CFG.noAI, title: S.caps.sample || CFG.noAI ? '' : 'AI drafting is not available in this view', text: CFG.noAI ? 'Reset to registry wording' : 'Re-draft with AI', onclick: function () {
       confirmClick(redraft, 'Replace my edits?', function () { redraftNow(); });
     } });
@@ -1800,8 +1824,226 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     fill(ed.head, 
       h('a', { class: 'btn ghost', href: '#library', text: '← Library' }),
       h('div', { class: 'grow' }, h('div', { class: 'row' }, h('span', { class: 'mono muted', text: d.nct }), h('span', { class: 'chip ' + (d.status === 'reviewed' ? 'good' : 'accent'), text: d.status === 'reviewed' ? 'Reviewed' : 'Draft' }), ed.save), ed.title),
-      h('div', { class: 'row' }, check, redraft, del, status, dl));
+      h('div', { class: 'row' }, shots, check, redraft, del, status, dl));
   }
+  /* ---------- add from screenshots ---------- */
+
+  function shotPrompt(doc) {
+    var p = doc.page, lines = [], meds = [];
+    (p.sections || []).forEach(function (sec) {
+      if (sec.kind === 'meds') (sec.rows || []).forEach(function (r) { if (r.drug) meds.push(r.drug); });
+      if (sec.kind !== 'criteria') return;
+      (sec.groups || []).forEach(function (g) { (g.items || []).forEach(function (it) { if (it.text) lines.push('[' + sec.title + '] ' + [it.text].concat(it.subs || []).join(' / ')); }); });
+    });
+    return [
+      'You are helping a clinical-trial pre-screening team keep an internal reference sheet for one study up to date. The attached images are screenshots or phone photos of their own working documents for this study: sponsor protocol excerpts, medication lists, medical monitor Q&A, and internal screening notes. Read them and return the facts as structured suggestions. A person reviews every suggestion before it is used.',
+      '',
+      'STUDY: ' + (p.title || doc.nct) + ' (' + doc.nct + ')',
+      '',
+      'RULES',
+      '1. Use only what is legible in the images. Never guess a number, dose, drug name or time window. If something matters but cannot be read, describe it under "skipped".',
+      '2. Text that is struck through has been deleted: ignore it. Highlighted or underlined text is current.',
+      '3. Ignore browser chrome, bookmarks, taskbars and anything outside the document. Consecutive images may be overlapping halves of the same page: report each fact once.',
+      '4. Keep every number, threshold, unit, drug name and criterion reference (such as E12 or I5) exactly. Keep the team\'s own terms DNQ, FLAG, PI and site. Write other shorthand out in plain words (for example HTN as high blood pressure, ADT as antidepressant) so a new screener can follow it.',
+      '5. One fact per entry, one sentence, starting with the key phrase in **double asterisks**.',
+      '6. Compare with CURRENT SHEET below. For "inclusion" and "exclusion" entries set "status": "same" if the sheet already says it, "more_specific" if the image adds a threshold or detail the sheet lacks, "new" if the sheet has nothing on it, "conflict" if the image and the sheet disagree (then explain both values in "note").',
+      '7. Skip generic workflow steps that are not about this study (opening charts, tagging, stamping reviews); mention them once under "skipped".',
+      '',
+      'OUTPUT: exactly one JSON object, nothing else:',
+      '{"permitted":[{"drug":"Sertraline","brand":"Zoloft","d1":"50-200","d2":"50-200"}],',
+      ' "doseColumns":["Adult, mg/day","Over 65, mg/day"],',
+      ' "permittedNotes":["rules or footnotes about the permitted list or dosing"],',
+      ' "excludedMeds":["**MAOIs:** ..."], "otherMeds":["**Sleep aids:** ..."],',
+      ' "inclusion":[{"text":"**...** ...","ref":"I5","status":"new","note":""}],',
+      ' "exclusion":[{"text":"**...** ...","ref":"E12","status":"more_specific","note":""}],',
+      ' "dnq":["**Renal impairment** = DNQ."],',
+      ' "flags":[{"level":"FLAG or HEAVY FLAG","to":"Site, PI, or PI & Site","when":"If on ADHD medication","text":"what to confirm or write"}],',
+      ' "qa":[{"q":"question to the sponsor or medical monitor","a":"their answer"}],',
+      ' "skipped":["anything unreadable or left out, and why"]}',
+      'Use [] for a list with nothing in it. "permitted" is only for a list of allowed medications; d1 and d2 are its dose columns, named in "doseColumns" (use "" when there is no second column).',
+      '',
+      'CURRENT SHEET',
+      'Permitted medications already listed: ' + (meds.join(', ') || 'none'),
+      lines.join('\n').slice(0, 14000) || '(no criteria yet)'
+    ].join('\n');
+  }
+  async function prepShots(files) {
+    var out = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i], bmp = null;
+      try { bmp = await createImageBitmap(f); } catch (e) { out.push(f); continue; }
+      if (bmp.width * bmp.height <= 1500000 || bmp.height < 900) { out.push(f); continue; }
+      /* a full page shrinks too far to read: send it as two overlapping halves */
+      for (var k = 0; k < 2; k++) {
+        var hgt = Math.round(bmp.height * 0.55), y0 = k ? bmp.height - hgt : 0;
+        var c = document.createElement('canvas'); c.width = bmp.width; c.height = hgt;
+        c.getContext('2d').drawImage(bmp, 0, y0, bmp.width, hgt, 0, 0, bmp.width, hgt);
+        var blob = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.92); });
+        out.push(blob || f);
+      }
+    }
+    return out;
+  }
+  function shotSuggestions(r, doc) {
+    var out = [], n = 0, have = {};
+    (doc.page.sections || []).forEach(function (sec) { if (sec.kind === 'meds') (sec.rows || []).forEach(function (x) { have[String(x.drug || '').toLowerCase().trim()] = 1; }); });
+    function add(kind, group, text, data, on, flag) { n += 1; out.push({ id: n, kind: kind, group: group, text: text, data: data, on: on !== false, flag: flag || '' }); }
+    function arr(v) { return Array.isArray(v) ? v : []; }
+    function txt(v) { return String(v == null ? '' : v).trim(); }
+    arr(r.permitted).forEach(function (m) {
+      if (!m || !txt(m.drug)) return;
+      var dup = !!have[txt(m.drug).toLowerCase()];
+      add('med', 'Permitted medications and doses', txt(m.drug) + (txt(m.brand) ? ' (' + txt(m.brand) + ')' : '') + (txt(m.d1) ? '  ·  ' + txt(m.d1) : '') + (txt(m.d2) ? '  ·  ' + txt(m.d2) : ''), { drug: txt(m.drug), brand: txt(m.brand), d1: txt(m.d1), d2: txt(m.d2) }, !dup, dup ? 'Already in the table' : '');
+    });
+    arr(r.permittedNotes).forEach(function (t) { if (txt(t)) add('mednote', 'Permitted medications and doses', txt(t), txt(t)); });
+    arr(r.excludedMeds).forEach(function (t) { if (txt(t)) add('medx', 'Excluded medications', txt(t), txt(t)); });
+    arr(r.otherMeds).forEach(function (t) { if (txt(t)) add('medok', 'Other permitted medications', txt(t), txt(t)); });
+    [['inclusion', 'inc', 'Inclusion criteria (page 1)'], ['exclusion', 'exc', 'Exclusion criteria (page 1)']].forEach(function (d) {
+      arr(r[d[0]]).forEach(function (c) {
+        if (!c || !txt(c.text)) return;
+        var st = txt(c.status), t = txt(c.text) + (txt(c.ref) ? ' *(' + txt(c.ref) + ')*' : '');
+        add(d[1], d[2], t + (txt(c.note) ? '  (' + txt(c.note) + ')' : ''), t, st !== 'same' && st !== 'conflict', st === 'same' ? 'Already on the sheet' : st === 'conflict' ? 'Conflicts with the sheet' : st === 'more_specific' ? 'Adds detail' : 'New');
+      });
+    });
+    arr(r.dnq).forEach(function (t) { if (txt(t)) add('dnq', 'Quick DNQ checks', txt(t), txt(t)); });
+    arr(r.flags).forEach(function (f) {
+      if (!f || !txt(f.text)) return;
+      var t = '**' + (txt(f.level) || 'FLAG').toUpperCase() + (txt(f.to) ? ' to ' + txt(f.to) : '') + ':** ' + (txt(f.when) ? txt(f.when).replace(/[:.]$/, '') + ': ' : '') + txt(f.text);
+      add('flags', 'Flags for site and PI', t, t);
+    });
+    arr(r.qa).forEach(function (q) { if (q && txt(q.q) && txt(q.a)) add('qa', 'Sponsor clarifications', txt(q.q) + '  →  ' + txt(q.a), { q: txt(q.q), a: txt(q.a) }); });
+    return out;
+  }
+  function applyShots(sug, cols) {
+    var p = S.cur.page, n = 0;
+    function byRole(role, re) { return p.sections.find(function (x) { return x.role === role || (re && x.kind === 'criteria' && x.page >= 2 && re.test(String(x.title || ''))); }); }
+    function ensureMeds() { if (!p.sections.some(function (x) { return x.kind === 'meds'; })) E.medsPreset().forEach(function (x) { p.sections.push(x); }); }
+    function ensureNotes(role) { var s0 = byRole(role); if (s0) return s0; var made = E.notesPreset().filter(function (x) { return x.role === role; })[0]; p.sections.push(made); return made; }
+    function pushItem(sec, text, subs) {
+      var g = sec.groups[0] || (sec.groups[0] = { heading: '', items: [] });
+      g.items = g.items.filter(function (it) { return String(it.text || '').trim(); });
+      g.items.push({ text: text, subs: subs || [], src: [] });
+    }
+    sug.filter(function (x) { return x.on; }).forEach(function (x) {
+      n += 1;
+      if (x.kind === 'med' || x.kind === 'mednote') {
+        ensureMeds();
+        var ms = p.sections.find(function (q) { return q.kind === 'meds'; });
+        if (x.kind === 'med') {
+          ms.rows = (ms.rows || []).filter(function (r) { return String(r.drug || '').trim(); });
+          ms.rows.push(x.data);
+          if (cols && cols.length && ms.rows.length === 1) ms.cols = ['Drug (brand)', cols[0] || 'Dose', cols[1] || ''];
+        } else ms.footnote = (String(ms.footnote || '').trim() + ' ' + x.data).trim();
+      } else if (x.kind === 'medx' || x.kind === 'medok') {
+        ensureMeds();
+        var sec = byRole(x.kind, x.kind === 'medx' ? /EXCLUDED/i : /OTHER PERMITTED|ALLOWED/i);
+        if (!sec) { sec = E.medsPreset()[x.kind === 'medx' ? 1 : 2]; p.sections.push(sec); }
+        pushItem(sec, x.data);
+      } else if (x.kind === 'inc' || x.kind === 'exc') {
+        var tgt = p.sections.find(function (q) { return q.kind === 'criteria' && !(q.page >= 2) && q.tone === x.kind; });
+        if (!tgt) { tgt = { id: E.uid(), kind: 'criteria', tone: x.kind, title: x.kind === 'inc' ? 'INCLUSION' : 'EXCLUSION', tag: '', hidden: false, colBreak: false, groups: [] }; p.sections.unshift(tgt); }
+        var g = tgt.groups.find(function (q) { return q.manual; });
+        if (!g) { g = { heading: 'From sponsor and site documents', manual: true, items: [] }; tgt.groups.push(g); }
+        g.items.push({ text: x.data, subs: [], src: [] });
+      } else if (x.kind === 'qa') pushItem(ensureNotes('qa'), '**' + x.data.q + '**', [x.data.a]);
+      else pushItem(ensureNotes(x.kind), x.data);
+    });
+    return n;
+  }
+  function shotMsg(e) {
+    var c = e && e.code;
+    if (c === 'images_unavailable') return 'This view cannot send images to Claude.';
+    if (c === 'image_rejected') return 'One of those images could not be used. Use JPEG or PNG screenshots under 20 MB.';
+    return sampleMsg(e);
+  }
+  function drawShots() {
+    if (!ed.shots) return;
+    var st = S.shots;
+    if (!st) { fill(ed.shots); return; }
+    var lim = S.imgLimits || { maxCount: 4, mediaTypes: ['image/jpeg', 'image/png', 'image/webp'] };
+    var card = h('div', { class: 'card stack shots' });
+    var close = h('button', { class: 'ghost icon', 'aria-label': 'Close', text: '✕', onclick: function () { if (st.ctl) st.ctl.abort(); S.shots = null; drawShots(); } });
+    card.appendChild(h('div', { class: 'row spread' }, h('h2', { text: 'Add from screenshots' }), close));
+    function addFiles(list) {
+      Array.from(list || []).forEach(function (f) { if (f && /^image\//.test(f.type) && st.files.length < 12) st.files.push(f); });
+      st.err = ''; drawShots();
+    }
+    if (st.sug) {
+      var groups = [];
+      st.sug.forEach(function (x) { if (groups.indexOf(x.group) < 0) groups.push(x.group); });
+      var count = h('span', {});
+      var go = h('button', { class: 'primary', onclick: function () {
+        var n = applyShots(st.sug, st.cols); S.shots = null; drawShots();
+        S.edMsg = { kind: 'warn', text: 'Added ' + plural(n, 'suggestion') + '. They are ordinary lines now: edit, move or delete them like any other. Check each against the source before marking the study reviewed.' };
+        drawMsg(); restructure();
+      } });
+      var upd = function () { var n = st.sug.filter(function (x) { return x.on; }).length; fill(go, 'Add ' + plural(n, 'selected suggestion')); go.disabled = !n; };
+      card.appendChild(h('div', { class: 'small muted', text: st.sug.length ? 'Claude read ' + plural(st.files.length, 'screenshot') + ' and suggests the lines below. Untick anything you do not want. Nothing is added until you press the button.' : 'Claude did not find anything to add in those screenshots.' }));
+      groups.forEach(function (gname) {
+        var items = st.sug.filter(function (x) { return x.group === gname; });
+        var all = h('button', { class: 'ghost small', text: 'Tick or untick all', onclick: function () { var on = !items.every(function (x) { return x.on; }); items.forEach(function (x) { x.on = on; }); drawShots(); } });
+        card.appendChild(h('div', { class: 'shot-group' }, h('div', { class: 'row spread' }, h('h3', { text: gname + ' (' + items.length + ')' }), all),
+          items.map(function (x) {
+            var cb = h('input', { type: 'checkbox', checked: x.on, onchange: function () { x.on = cb.checked; upd(); } });
+            return h('label', { class: 'shot-item' }, cb, h('span', { class: 'grow', text: x.text.replace(/\*+/g, '') }), x.flag ? h('span', { class: 'chip ' + (/Conflict/.test(x.flag) ? 'bad' : /Already/.test(x.flag) ? '' : 'accent'), text: x.flag }) : null);
+          })));
+      });
+      if (st.skipped && st.skipped.length) card.appendChild(h('div', { class: 'small muted' }, h('b', { text: 'Left out: ' }), st.skipped.join(' · ')));
+      card.appendChild(h('div', { class: 'row' }, go, h('button', { text: 'Discard all', onclick: function () { S.shots = null; drawShots(); } }), count));
+      upd();
+    } else if (st.busy) {
+      card.appendChild(h('div', { class: 'row' }, h('span', { class: 'spin' }), h('span', { text: 'Claude is reading ' + plural(st.files.length, 'screenshot') + '. This can take a minute or two.' }),
+        h('button', { text: 'Stop', onclick: function () { if (st.ctl) st.ctl.abort(); } })));
+    } else {
+      var input = h('input', { type: 'file', id: 'shot-input', multiple: true, accept: (lim.mediaTypes || []).join(','), onchange: function () { addFiles(input.files); } });
+      var drop = h('div', { class: 'drop' }, h('div', { text: 'Drop screenshots or photos here, paste one with Ctrl+V, or choose files. Up to 12 at a time.' }), h('div', { style: 'margin-top:8px' }, input));
+      drop.addEventListener('dragover', function (ev) { ev.preventDefault(); drop.classList.add('over'); });
+      drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+      drop.addEventListener('drop', function (ev) { ev.preventDefault(); drop.classList.remove('over'); addFiles(ev.dataTransfer && ev.dataTransfer.files); });
+      card.appendChild(h('div', { class: 'small muted', text: 'For sponsor documents, medication lists, monitor Q&A and internal notes that are not on ClinicalTrials.gov. Claude reads the images on your Claude account and suggests lines for this study. You choose what gets added.' }));
+      card.appendChild(drop);
+      if (st.files.length) card.appendChild(h('div', { class: 'chips', style: 'display:flex;gap:6px;flex-wrap:wrap' }, st.files.map(function (f, i) {
+        return h('span', { class: 'chip' }, (f.name || 'pasted image') + ' ', h('button', { class: 'ghost icon', style: 'height:20px;min-width:20px;padding:0 4px', 'aria-label': 'Remove ' + (f.name || 'image'), text: '✕', onclick: function () { st.files.splice(i, 1); drawShots(); } }));
+      })));
+      var read = h('button', { class: 'primary', disabled: !st.files.length, text: st.files.length ? 'Read ' + plural(st.files.length, 'screenshot') : 'Read screenshots', onclick: readShots });
+      card.appendChild(h('div', { class: 'row' }, read, st.err ? h('span', { class: 'small', style: 'color:var(--bad)', text: st.err }) : null));
+    }
+    fill(ed.shots, card);
+  }
+  async function readShots() {
+    var st = S.shots; if (!st || !st.files.length || !S.caps.sample) return;
+    st.busy = true; st.err = ''; st.ctl = new AbortController(); drawShots();
+    try {
+      var blobs = await prepShots(st.files), per = Math.max(1, (S.imgLimits && S.imgLimits.maxCount) || 4);
+      var prompt = shotPrompt(S.cur), merged = {}, skipped = [];
+      for (var i = 0; i < blobs.length; i += per) {
+        var r = await S.caps.sample.json(prompt, { images: blobs.slice(i, i + per), modelTier: 'complex', cache: false, signal: st.ctl.signal });
+        if (!r || typeof r !== 'object') throw { code: 'bad_draft' };
+        Object.keys(r).forEach(function (k) {
+          if (k === 'doseColumns') { if (Array.isArray(r[k]) && r[k].length && !merged[k]) merged[k] = r[k]; }
+          else if (Array.isArray(r[k])) merged[k] = (merged[k] || []).concat(r[k]);
+        });
+      }
+      if (S.shots !== st) return;
+      skipped = (merged.skipped || []).map(String);
+      var sug = shotSuggestions(merged, S.cur), seen = {};
+      st.sug = sug.filter(function (x) { var key = x.kind + '|' + x.text.toLowerCase(); if (seen[key]) return false; seen[key] = 1; return true; });
+      st.cols = merged.doseColumns || null; st.skipped = skipped; st.busy = false;
+    } catch (e) {
+      if (S.shots !== st) return;
+      st.busy = false; st.err = e && e.code === 'cancelled' ? 'Stopped.' : shotMsg(e);
+    }
+    drawShots();
+  }
+  document.addEventListener('paste', function (ev) {
+    if (!S.shots || S.shots.busy || S.shots.sug || S.view.name !== 'study') return;
+    var files = Array.from((ev.clipboardData && ev.clipboardData.files) || []).filter(function (f) { return /^image\//.test(f.type); });
+    if (!files.length) return;
+    ev.preventDefault();
+    files.forEach(function (f) { if (S.shots.files.length < 12) S.shots.files.push(f); });
+    drawShots();
+  });
+
   function drawMsg() {
     if (!ed.msg) return;
     fill(ed.msg);
@@ -1856,7 +2098,8 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
 
   function drawForm() {
     var p = S.cur.page, top = window.scrollY;
-    var hasP2 = (p.sections || []).some(function (x) { return x.page === 2; });
+    var extra = [2, 3].filter(function (n) { return (p.sections || []).some(function (x) { return x.page === n; }); });
+    var hasP2 = extra.indexOf(2) >= 0, hasP3 = extra.indexOf(3) >= 0;
     var headCard = h('div', { class: 'card stack' },
       h('div', { class: 'row spread' }, h('h2', { text: 'Page header' }), h('span', { class: 'hint', text: 'Bold: **text**   Italic: *text*   (Ctrl+B, Ctrl+I)' })),
       h('div', {}, h('label', { class: 'lab', text: 'Title' }), field({ get: function () { return p.title; }, set: function (v) { p.title = v; }, label: 'Title', after: function () { if (ed.title) ed.title.textContent = p.title || S.cur.nct; } })),
@@ -1867,21 +2110,24 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
           field({ get: function () { return f.v; }, set: function (v) { f.v = v; }, label: 'Fact value', placeholder: 'Value' }),
           ib('Remove fact', '✕', function () { p.facts.splice(i, 1); restructure(); })];
       })), (p.facts || []).length < 6 ? h('div', { class: 'adders', style: 'margin-top:8px' }, h('button', { text: '+ Fact', onclick: function () { p.facts.push({ k: '', v: '' }); restructure(); } })) : null),
-      hasP2 ? h('div', {}, h('label', { class: 'lab', text: 'Page 2 heading (top left)' }), field({ get: function () { return p.kicker2 == null ? 'MEDICATIONS AT A GLANCE' : p.kicker2; }, set: function (v) { p.kicker2 = v; }, label: 'Page 2 heading' })) : null,
-      hasP2 ? h('div', {}, h('label', { class: 'lab', text: 'Page 2 one-line description' }), field({ area: true, get: function () { return p.subtitle2; }, set: function (v) { p.subtitle2 = v; }, label: 'Page 2 description' })) : null);
+      extra.map(function (n) {
+        return [h('div', {}, h('label', { class: 'lab', text: 'Page ' + n + ' heading (top left)' }), field({ get: function () { return p['kicker' + n] == null ? E.DEFAULT_KICKER[n] : p['kicker' + n]; }, set: function (v) { p['kicker' + n] = v; }, label: 'Page ' + n + ' heading' })),
+          h('div', {}, h('label', { class: 'lab', text: 'Page ' + n + ' one-line description' }), field({ area: true, get: function () { return p['subtitle' + n]; }, set: function (v) { p['subtitle' + n] = v; }, label: 'Page ' + n + ' description' }))];
+      }));
 
     var secs = p.sections.map(function (sec, si) { return secCard(sec, si); });
     var adders = h('div', { class: 'adders' },
       h('button', { text: '+ Criteria section', onclick: function () { p.sections.push({ id: E.uid(), kind: 'criteria', tone: 'neutral', title: 'NEW SECTION', tag: '', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] }); restructure(); } }),
       h('button', { text: '+ Text box', onclick: function () { p.sections.push({ id: E.uid(), kind: 'box', tone: 'plain', title: 'NOTES', hidden: false, colBreak: false, rows: [{ text: '' }] }); restructure(); } }),
       h('button', { text: '+ Medication table', onclick: function () { p.sections.push(E.medsPreset()[0]); restructure(); } }),
-      hasP2 ? null : h('button', { text: '+ Medications page (3 sections on page 2)', onclick: function () { E.medsPreset().forEach(function (x) { p.sections.push(x); }); restructure(); } }));
+      hasP2 ? null : h('button', { text: '+ Medications page (3 sections on page 2)', onclick: function () { E.medsPreset().forEach(function (x) { p.sections.push(x); }); restructure(); } }),
+      hasP3 ? null : h('button', { text: '+ Screener notes page (DNQ checks, flags, clarifications on page 3)', onclick: function () { E.notesPreset().forEach(function (x) { p.sections.push(x); }); restructure(); } }));
     var foot = h('div', { class: 'card stack' },
       h('div', { class: 'row spread' }, h('h2', { text: 'Footer' }), S.cur.raw ? h('button', { class: 'ghost', text: 'Reset to standard wording', onclick: function () {
         var crit = E.splitCriteria(S.cur.raw.criteriaText); p.footer = E.defaultFooter(S.cur.raw, crit, E.runChecks(S.cur, crit).missing.length === 0); restructure();
       } }) : null),
       field({ area: true, get: function () { return p.footer; }, set: function (v) { p.footer = v; }, label: 'Footer text' }),
-      hasP2 ? h('div', {}, h('label', { class: 'lab', text: 'Page 2 footer' }), field({ area: true, get: function () { return p.footer2 == null ? E.DEFAULT_FOOTER2 : p.footer2; }, set: function (v) { p.footer2 = v; }, label: 'Page 2 footer' })) : null);
+      extra.map(function (n) { return h('div', {}, h('label', { class: 'lab', text: 'Page ' + n + ' footer' }), field({ area: true, get: function () { return p['footer' + n] == null ? E.DEFAULT_FOOTER2 : p['footer' + n]; }, set: function (v) { p['footer' + n] = v; }, label: 'Page ' + n + ' footer' })); }));
     fill(ed.form, headCard, secs, adders, foot);
     growAll();
     requestAnimationFrame(function () {
@@ -1893,7 +2139,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
   function secCard(sec, si) {
     var p = S.cur.page;
     var listy = sec.kind === 'criteria' || sec.kind === 'meds';
-    var toneCls = listy ? (sec.tone === 'inc' ? 'inc' : sec.tone === 'exc' ? 'exc' : 'neutral') : (sec.tone === 'warn' ? 'warn' : '');
+    var toneCls = listy ? (sec.tone === 'inc' ? 'inc' : sec.tone === 'exc' ? 'exc' : sec.tone === 'flag' ? 'warn' : 'neutral') : (sec.tone === 'warn' ? 'warn' : '');
     var card = h('div', { class: 'sec ' + toneCls + (sec.hidden ? ' off' : '') });
     var del = ib('Delete section', '✕', function () { confirmClick(del, 'Delete?', function () { p.sections.splice(si, 1); restructure(); }); }, 'danger');
     card.appendChild(h('div', { class: 'sec-head' },
@@ -1904,9 +2150,9 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
       ib('Move section down', '↓', function () { if (move(p.sections, si, 1)) restructure(); }), del));
     var show = h('input', { type: 'checkbox', checked: !sec.hidden, onchange: function () { sec.hidden = !show.checked; card.classList.toggle('off', sec.hidden); touch(); } });
     var brk = h('input', { type: 'checkbox', checked: !!sec.colBreak, onchange: function () { sec.colBreak = brk.checked; touch(); } });
-    var tones = listy ? [['inc', 'Green'], ['exc', 'Red'], ['neutral', 'Blue']] : [['plain', 'Grey'], ['warn', 'Yellow']];
-    var pg = h('select', { 'aria-label': 'Page', onchange: function () { if (pg.value === '2') sec.page = 2; else delete sec.page; restructure(); } },
-      h('option', { value: '1', selected: sec.page !== 2, text: 'Page 1' }), h('option', { value: '2', selected: sec.page === 2, text: 'Page 2' }));
+    var tones = listy ? [['inc', 'Green'], ['exc', 'Red'], ['neutral', 'Blue'], ['flag', 'Amber']] : [['plain', 'Grey'], ['warn', 'Yellow']];
+    var pg = h('select', { 'aria-label': 'Page', onchange: function () { if (pg.value === '1') delete sec.page; else sec.page = Number(pg.value); restructure(); } },
+      [1, 2, 3].map(function (n) { return h('option', { value: String(n), selected: (sec.page >= 2 ? sec.page : 1) === n, text: 'Page ' + n }); }));
     var sel = h('select', { 'aria-label': 'Section colour', onchange: function () { sec.tone = sel.value; restructure(); } }, tones.map(function (t) { return h('option', { value: t[0], selected: (sec.tone || tones[0][0]) === t[0], text: t[1] }); }));
     card.appendChild(h('div', { class: 'sec-opts' }, h('label', {}, show, 'Show on PDF'), h('label', {}, brk, 'Start at top of right column'), h('label', {}, 'Colour ', sel), h('label', {}, 'Goes on ', pg)));
 
@@ -2153,7 +2399,10 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
         else { S.libLoaded = true; notice('db', 'warn', 'Library storage is off in this view.', 'Studies you add will not be kept. Open the page in Claude while signed in.'); render(); }
       });
       host.use('downloads').then(function (v) { S.caps.downloads = v; });
-      host.use('sample').then(function (v) { S.caps.sample = v; if (S.view.name === 'study') refreshHead(); });
+      host.use('sample').then(function (v) {
+        S.caps.sample = v; if (S.view.name === 'study') refreshHead();
+        if (v && typeof v.limits === 'function') v.limits().then(function (l) { S.imgLimits = (l && l.images) || null; if (S.view.name === 'study') refreshHead(); }).catch(function () { S.imgLimits = null; });
+      });
       host.use('mcp').then(function (v) {
         S.caps.mcp = v; S.mcpKnown = true;
         if (S.view.name === 'study' && S.cur) { refreshHead(); ensureRaw(); }
