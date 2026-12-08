@@ -226,9 +226,9 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
   var KEY = 'eop-pass';
   function getPass() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return window.__eopPass || ''; } }
   function setPass(p) { window.__eopPass = p; try { if (p) localStorage.setItem(KEY, p); else localStorage.removeItem(KEY); } catch (e) { /* kept for this visit only */ } }
-  async function api(action, extra, pass) {
+  async function api(action, extra, pass, signal) {
     var body = Object.assign({ action: action, password: pass == null ? getPass() : pass }, extra || {});
-    var res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    var res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: signal || undefined });
     if (res.status === 401) {
       if (pass == null) { setPass(''); location.reload(); }
       throw { code: 'bad_password' };
@@ -301,10 +301,53 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
     return { status: 'saved' };
   } };
-  var caps = { db: db, mcp: mcp, downloads: downloads, sample: null, user: { can: async function () { return true; } } };
+  /* Screenshot reading: images go to the app's own backend, which calls the AI with a key kept in its secrets. */
+  var visionInfo = null;
+  async function visionReady() {
+    if (!visionInfo) { try { var r = await api('ping'); visionInfo = { on: !!r.vision, max: r.maxImages || 4 }; } catch (e) { return { on: false, max: 4 }; } }
+    return visionInfo;
+  }
+  async function toJpegB64(blob) {
+    var out = blob;
+    try {
+      var bmp = await createImageBitmap(blob), k = Math.min(1, 1568 / Math.max(bmp.width, bmp.height));
+      var c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      out = (await new Promise(function (res) { c.toBlob(res, 'image/jpeg', 0.9); })) || blob;
+    } catch (e) { /* send the original */ }
+    var url = await new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result)); }; fr.onerror = rej; fr.readAsDataURL(out); });
+    return { type: out === blob ? (blob.type || 'image/jpeg') : 'image/jpeg', data: url.slice(url.indexOf(',') + 1) };
+  }
+  function looseJson(text) {
+    var t = String(text || '').trim(), m = /```(?:json)?\s*([\s\S]*?)```/.exec(t);
+    var tries = [t, m ? m[1] : null, t.indexOf('{') >= 0 ? t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1) : null];
+    for (var i = 0; i < tries.length; i++) { if (tries[i]) { try { return JSON.parse(tries[i]); } catch (e) { /* next */ } } }
+    throw { code: 'invalid_json', text: t };
+  }
+  var sample = async function () { throw { code: 'capability_removed' }; };
+  sample.limits = async function () {
+    var v = await visionReady();
+    return v.on ? { maxPromptBytes: 60000, images: { maxCount: v.max, maxInputBytes: 20000000, mediaTypes: ['image/jpeg', 'image/png', 'image/webp'] } } : { maxPromptBytes: 60000 };
+  };
+  sample.json = async function (prompt, o) {
+    o = o || {};
+    var list = o.images ? (Array.isArray(o.images) ? o.images : [o.images]) : [], imgs = [];
+    for (var i = 0; i < list.length; i++) imgs.push(await toJpegB64(list[i]));
+    var r;
+    try { r = await api('vision', { prompt: prompt, images: imgs }, null, o.signal); }
+    catch (e) {
+      if (e && e.name === 'AbortError') throw { code: 'cancelled' };
+      var m = e && e.message;
+      throw { code: m === 'daily_cap' || m === 'vision_rate_limited' ? 'rate_limited' : m === 'vision_not_configured' || m === 'vision_key_rejected' ? 'sampling_disabled' : m === 'image_rejected' || m === 'bad_images' ? 'image_rejected' : m === 'bad_prompt' ? 'prompt_too_large' : 'upstream_error', message: m };
+    }
+    if (r.truncated) throw { code: 'invalid_json', text: r.text };
+    return looseJson(r.text);
+  };
+  var caps = { db: db, mcp: mcp, downloads: downloads, sample: sample, user: { can: async function () { return true; } } };
   window.claude = { use: function (n) { return Promise.resolve(caps[n] || null); } };
   window.NCT_CONFIG = {
     noAI: true,
+    shotNote: 'For sponsor documents, medication lists, monitor Q&A and internal notes that are not on ClinicalTrials.gov. The images are sent to Claude through this tool\'s own AI key, which reads them and suggests lines for this study. You choose what gets added.',
     unlocked: function () { return !!getPass(); },
     gate: async function (p) {
       try { await api('ping', null, p); setPass(p); return true; }
@@ -1348,9 +1391,9 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
 
   function sampleMsg(e) {
     var c = e && e.code;
-    if (c === 'no_sample' || c === 'capability_disabled' || c === 'sampling_disabled' || c === 'not_declared') return 'AI drafting is not available in this view.';
+    if (c === 'no_sample' || c === 'capability_disabled' || c === 'sampling_disabled' || c === 'not_declared') return CFG.noAI ? 'Screenshot reading is not set up: the AI key is missing or was rejected.' : 'AI drafting is not available in this view.';
     if (c === 'not_granted') return 'AI drafting was not allowed for this page.';
-    if (c === 'rate_limited') return 'Claude usage limit reached. Try again later.';
+    if (c === 'rate_limited') return CFG.noAI ? 'Today\'s limit for screenshot reads has been reached. Try again tomorrow.' : 'Claude usage limit reached. Try again later.';
     if (c === 'invalid_json' || c === 'bad_draft' || c === 'empty_completion') return 'The AI draft came back malformed. Try again.';
     if (c === 'prompt_too_large') return 'This record is too long to draft in one go.';
     if (c === 'refused') return 'Claude declined to draft this record.';
@@ -2000,7 +2043,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
       drop.addEventListener('dragover', function (ev) { ev.preventDefault(); drop.classList.add('over'); });
       drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
       drop.addEventListener('drop', function (ev) { ev.preventDefault(); drop.classList.remove('over'); addFiles(ev.dataTransfer && ev.dataTransfer.files); });
-      card.appendChild(h('div', { class: 'small muted', text: 'For sponsor documents, medication lists, monitor Q&A and internal notes that are not on ClinicalTrials.gov. Claude reads the images on your Claude account and suggests lines for this study. You choose what gets added.' }));
+      card.appendChild(h('div', { class: 'small muted', text: CFG.shotNote || 'For sponsor documents, medication lists, monitor Q&A and internal notes that are not on ClinicalTrials.gov. Claude reads the images on your Claude account and suggests lines for this study. You choose what gets added.' }));
       card.appendChild(drop);
       if (st.files.length) card.appendChild(h('div', { class: 'chips', style: 'display:flex;gap:6px;flex-wrap:wrap' }, st.files.map(function (f, i) {
         return h('span', { class: 'chip' }, (f.name || 'pasted image') + ' ', h('button', { class: 'ghost icon', style: 'height:20px;min-width:20px;padding:0 4px', 'aria-label': 'Remove ' + (f.name || 'image'), text: '✕', onclick: function () { st.files.splice(i, 1); drawShots(); } }));
