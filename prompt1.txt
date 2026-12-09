@@ -22,7 +22,7 @@ OUTPUT: exactly one JSON object, nothing else:
  "flags":[{"level":"FLAG or HEAVY FLAG","to":"Site, PI, or PI & Site","when":"If on ADHD medication","text":"what to confirm or write"}],
  "qa":[{"q":"question to the sponsor or medical monitor","a":"their answer"}],
  "skipped":["anything unreadable or left out, and why"]}
-Use [] for a list with nothing in it. "permitted" is only for a list of allowed medications; d1 and d2 are its dose columns, named in "doseColumns" (use "" when there is no second column).
+Use [] for a list with nothing in it. "permitted" is for a list or table of medications a participant may be on (for example one that sits under an inclusion, permitted or stable-dose heading), with or without doses: one entry per drug, generic name in "drug", brand names in "brand". d1 and d2 are its other columns, named in "doseColumns" (use "" for a column that does not exist). If the list has no doses but groups the drugs by class or category, put the class in d1 and name that column in "doseColumns". A list or table of medications under an exclusion or prohibited heading goes in "excludedMeds" instead, one entry per class or rule with the drugs named in it.
 
 CURRENT SHEET
 Permitted medications already listed: none
