@@ -324,6 +324,26 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     for (var i = 0; i < tries.length; i++) { if (tries[i]) { try { return JSON.parse(tries[i]); } catch (e) { /* next */ } } }
     throw { code: 'invalid_json', text: t };
   }
+  /* A reply that ran out of room mid-way: keep everything up to the last complete entry. */
+  function repairJson(text) {
+    var s = String(text || ''), a = s.indexOf('{'); if (a < 0) return null; s = s.slice(a);
+    var stack = [], inStr = false, esc = false, cut = -1, cutStack = null;
+    for (var k = 0; k < s.length; k++) {
+      var ch = s[k];
+      if (inStr) {
+        if (esc) esc = false; else if (ch === '\\') esc = true;
+        else if (ch === '"') { inStr = false; if (stack[stack.length - 1] === '[') { cut = k + 1; cutStack = stack.slice(); } }
+        continue;
+      }
+      if (ch === '"') inStr = true;
+      else if (ch === '{' || ch === '[') stack.push(ch);
+      else if (ch === '}' || ch === ']') { stack.pop(); if (!stack.length) break; cut = k + 1; cutStack = stack.slice(); }
+    }
+    if (cut < 0) return null;
+    var out = s.slice(0, cut);
+    for (var j = cutStack.length - 1; j >= 0; j--) out += cutStack[j] === '{' ? '}' : ']';
+    try { return JSON.parse(out); } catch (e) { return null; }
+  }
   var sample = async function () { throw { code: 'capability_removed' }; };
   sample.limits = async function () {
     var v = await visionReady();
@@ -334,13 +354,18 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     var list = o.images ? (Array.isArray(o.images) ? o.images : [o.images]) : [], imgs = [];
     for (var i = 0; i < list.length; i++) imgs.push(await toJpegB64(list[i]));
     var r;
-    try { r = await api('vision', { prompt: prompt, images: imgs }, null, o.signal); }
+    try { r = await api('vision', { prompt: prompt, images: imgs, schema: o.schema || undefined }, null, o.signal); }
     catch (e) {
       if (e && e.name === 'AbortError') throw { code: 'cancelled' };
       var m = e && e.message;
-      throw { code: m === 'daily_cap' || m === 'vision_rate_limited' ? 'rate_limited' : m === 'vision_not_configured' || m === 'vision_key_rejected' ? 'sampling_disabled' : m === 'image_rejected' || m === 'bad_images' ? 'image_rejected' : m === 'bad_prompt' ? 'prompt_too_large' : 'upstream_error', message: m };
+      throw { code: m === 'daily_cap' || m === 'vision_rate_limited' ? 'rate_limited' : m === 'vision_not_configured' || m === 'vision_key_rejected' ? 'sampling_disabled' : m === 'image_rejected' || m === 'bad_images' ? 'image_rejected' : m === 'bad_prompt' ? 'prompt_too_large' : m === 'vision_timeout' ? 'timeout' : 'upstream_error', message: m };
     }
-    if (r.truncated) throw { code: 'invalid_json', text: r.text };
+    if (r.stop === 'refusal') throw { code: 'refused' };
+    if (r.truncated) {
+      var part = repairJson(r.text);
+      if (!part || typeof part !== 'object') throw { code: 'truncated' };
+      part._partial = true; return part;
+    }
     return looseJson(r.text);
   };
   var caps = { db: db, mcp: mcp, downloads: downloads, sample: sample, user: { can: async function () { return true; } } };
@@ -1016,13 +1041,14 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     }
     return [sec('dnq', 'exc', 'QUICK DNQ CHECKS', 'Any one = DNQ'), sec('flags', 'flag', 'FLAGS FOR SITE AND PI', 'Add to the internal note'), sec('qa', 'neutral', 'SPONSOR CLARIFICATIONS', 'Medical monitor answers')];
   }
+  /* Rules differ by study, so a new table states none: no dose rule, no time window, no "any = DNQ" until someone writes it. */
   function medsPreset() {
     return [
-      { id: uid(), kind: 'meds', tone: 'inc', page: 2, title: 'PERMITTED MEDICATIONS', tag: 'Must be on ONE of these, at target dose', hidden: false, colBreak: false,
-        showRule: true, rule: '**Not on this list = DNQ.** Below the target dose, or on it for less than **4 weeks** = DNQ.',
-        cols: ['Drug (brand)', 'Adult, mg/day', 'Over 65, mg/day'], rows: [{ drug: '', brand: '', d1: '', d2: '' }], footnote: '' },
-      { id: uid(), kind: 'criteria', tone: 'exc', page: 2, role: 'medx', title: 'EXCLUDED MEDICATIONS', tag: 'Currently taking ANY = DNQ', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] },
-      { id: uid(), kind: 'criteria', tone: 'neutral', page: 2, role: 'medok', title: 'OTHER PERMITTED MEDICATIONS', tag: 'Allowed alongside the study', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] }
+      { id: uid(), kind: 'meds', tone: 'inc', page: 2, title: 'PERMITTED MEDICATIONS', tag: '', hidden: false, colBreak: false,
+        showRule: false, rule: '',
+        cols: ['Drug (brand)', 'Dose', ''], rows: [{ drug: '', brand: '', d1: '', d2: '' }], footnote: '' },
+      { id: uid(), kind: 'criteria', tone: 'exc', page: 2, role: 'medx', title: 'EXCLUDED MEDICATIONS', tag: '', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] },
+      { id: uid(), kind: 'criteria', tone: 'neutral', page: 2, role: 'medok', title: 'OTHER PERMITTED MEDICATIONS', tag: '', hidden: false, colBreak: false, groups: [{ heading: '', items: [{ text: '', subs: [], src: [] }] }] }
     ];
   }
 
@@ -1903,13 +1929,21 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
       ' "flags":[{"level":"FLAG or HEAVY FLAG","to":"Site, PI, or PI & Site","when":"If on ADHD medication","text":"what to confirm or write"}],',
       ' "qa":[{"q":"question to the sponsor or medical monitor","a":"their answer"}],',
       ' "skipped":["anything unreadable or left out, and why"]}',
-      'Use [] for a list with nothing in it. "permitted" is only for a list of allowed medications; d1 and d2 are its dose columns, named in "doseColumns" (use "" when there is no second column).',
+      'Use [] for a list with nothing in it. "permitted" is for a list or table of medications a participant may be on (for example one that sits under an inclusion, permitted or stable-dose heading), with or without doses: one entry per drug, generic name in "drug", brand names in "brand". d1 and d2 are its other columns, named in "doseColumns" (use "" for a column that does not exist). If the list has no doses but groups the drugs by class or category, put the class in d1 and name that column in "doseColumns". A list or table of medications under an exclusion or prohibited heading goes in "excludedMeds" instead, one entry per class or rule with the drugs named in it.',
       '',
       'CURRENT SHEET',
       'Permitted medications already listed: ' + (meds.join(', ') || 'none'),
       lines.join('\n').slice(0, 14000) || '(no criteria yet)'
     ].join('\n');
   }
+  var SHOT_SCHEMA = (function () {
+    function arr(items) { return { type: 'array', items: items }; }
+    function obj(keys) { var p = {}; keys.forEach(function (k) { p[k] = { type: 'string' }; }); return { type: 'object', properties: p, required: keys, additionalProperties: false }; }
+    var str = { type: 'string' }, crit = obj(['text', 'ref', 'status', 'note']);
+    var props = { permitted: arr(obj(['drug', 'brand', 'd1', 'd2'])), doseColumns: arr(str), permittedNotes: arr(str), excludedMeds: arr(str), otherMeds: arr(str),
+      inclusion: arr(crit), exclusion: arr(crit), dnq: arr(str), flags: arr(obj(['level', 'to', 'when', 'text'])), qa: arr(obj(['q', 'a'])), skipped: arr(str) };
+    return { type: 'object', properties: props, required: Object.keys(props), additionalProperties: false };
+  })();
   async function prepShots(files) {
     var out = [];
     for (var i = 0; i < files.length; i++) {
@@ -1961,6 +1995,18 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     var p = S.cur.page, n = 0;
     function byRole(role, re) { return p.sections.find(function (x) { return x.role === role || (re && x.kind === 'criteria' && x.page >= 2 && re.test(String(x.title || ''))); }); }
     function ensureMeds() { if (!p.sections.some(function (x) { return x.kind === 'meds'; })) E.medsPreset().forEach(function (x) { p.sections.push(x); }); }
+    /* Earlier versions pre-filled new medication sections with one study's rules. Where such a section is still empty, clear that wording before filling it. */
+    function neutral(sec) {
+      if (sec.kind === 'meds') {
+        if ((sec.rows || []).some(function (r) { return String(r.drug || '').trim(); })) return;
+        if (sec.rule === '**Not on this list = DNQ.** Below the target dose, or on it for less than **4 weeks** = DNQ.') { sec.rule = ''; sec.showRule = false; }
+        if (sec.tag === 'Must be on ONE of these, at target dose') sec.tag = '';
+        if ((sec.cols || []).join('|') === 'Drug (brand)|Adult, mg/day|Over 65, mg/day') sec.cols = ['Drug (brand)', 'Dose', ''];
+      } else {
+        if ((sec.groups || []).some(function (g) { return (g.items || []).some(function (it) { return String(it.text || '').trim(); }); })) return;
+        if (sec.tag === 'Currently taking ANY = DNQ' || sec.tag === 'Allowed alongside the study') sec.tag = '';
+      }
+    }
     function ensureNotes(role) { var s0 = byRole(role); if (s0) return s0; var made = E.notesPreset().filter(function (x) { return x.role === role; })[0]; p.sections.push(made); return made; }
     function pushItem(sec, text, subs) {
       var g = sec.groups[0] || (sec.groups[0] = { heading: '', items: [] });
@@ -1972,16 +2018,17 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
       if (x.kind === 'med' || x.kind === 'mednote') {
         ensureMeds();
         var ms = p.sections.find(function (q) { return q.kind === 'meds'; });
+        neutral(ms);
         if (x.kind === 'med') {
           ms.rows = (ms.rows || []).filter(function (r) { return String(r.drug || '').trim(); });
           ms.rows.push(x.data);
-          if (cols && cols.length && ms.rows.length === 1) ms.cols = ['Drug (brand)', cols[0] || 'Dose', cols[1] || ''];
+          if (cols && cols.length && ms.rows.length === 1) ms.cols = ['Drug (brand)', String(cols[0] || '').trim() || 'Dose', String(cols[1] || '').trim()];
         } else ms.footnote = (String(ms.footnote || '').trim() + ' ' + x.data).trim();
       } else if (x.kind === 'medx' || x.kind === 'medok') {
         ensureMeds();
         var sec = byRole(x.kind, x.kind === 'medx' ? /EXCLUDED/i : /OTHER PERMITTED|ALLOWED/i);
         if (!sec) { sec = E.medsPreset()[x.kind === 'medx' ? 1 : 2]; p.sections.push(sec); }
-        pushItem(sec, x.data);
+        neutral(sec); pushItem(sec, x.data);
       } else if (x.kind === 'inc' || x.kind === 'exc') {
         var tgt = p.sections.find(function (q) { return q.kind === 'criteria' && !(q.page >= 2) && q.tone === x.kind; });
         if (!tgt) { tgt = { id: E.uid(), kind: 'criteria', tone: x.kind, title: x.kind === 'inc' ? 'INCLUSION' : 'EXCLUSION', tag: '', hidden: false, colBreak: false, groups: [] }; p.sections.unshift(tgt); }
@@ -1997,6 +2044,10 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     var c = e && e.code;
     if (c === 'images_unavailable') return 'This view cannot send images to Claude.';
     if (c === 'image_rejected') return 'One of those images could not be used. Use JPEG or PNG screenshots under 20 MB.';
+    if (c === 'truncated') return 'The reply was too long and was cut off. Read these one screenshot at a time.';
+    if (c === 'invalid_json' || c === 'bad_draft' || c === 'empty_completion') return 'The reply could not be read. Try again; if it repeats, read one screenshot at a time.';
+    if (c === 'timeout') return 'Reading took too long and was stopped. Try fewer screenshots at a time.';
+    if (c === 'refused') return 'Claude declined to read these images.';
     return sampleMsg(e);
   }
   function drawShots() {
@@ -2031,6 +2082,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
             return h('label', { class: 'shot-item' }, cb, h('span', { class: 'grow', text: x.text.replace(/\*+/g, '') }), x.flag ? h('span', { class: 'chip ' + (/Conflict/.test(x.flag) ? 'bad' : /Already/.test(x.flag) ? '' : 'accent'), text: x.flag }) : null);
           })));
       });
+      if (st.partial) card.appendChild(h('div', { class: 'notice', text: 'One reply was cut short, so some lines may be missing from this list. Compare it with the screenshots, or discard and read them one at a time.' }));
       if (st.skipped && st.skipped.length) card.appendChild(h('div', { class: 'small muted' }, h('b', { text: 'Left out: ' }), st.skipped.join(' · ')));
       card.appendChild(h('div', { class: 'row' }, go, h('button', { text: 'Discard all', onclick: function () { S.shots = null; drawShots(); } }), count));
       upd();
@@ -2059,19 +2111,35 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
     try {
       var blobs = await prepShots(st.files), per = Math.max(1, (S.imgLimits && S.imgLimits.maxCount) || 4);
       var prompt = shotPrompt(S.cur), merged = {}, skipped = [];
-      for (var i = 0; i < blobs.length; i += per) {
-        var r = await S.caps.sample.json(prompt, { images: blobs.slice(i, i + per), modelTier: 'complex', cache: false, signal: st.ctl.signal });
+      var ask = async function (list) {
+        var o = { images: list, modelTier: 'complex', cache: false, signal: st.ctl.signal };
+        if (CFG.noAI) o.schema = SHOT_SCHEMA;
+        var r = await S.caps.sample.json(prompt, o);
         if (!r || typeof r !== 'object') throw { code: 'bad_draft' };
+        return r;
+      };
+      var take = function (r) {
+        if (r._partial) partial = true;
         Object.keys(r).forEach(function (k) {
-          if (k === 'doseColumns') { if (Array.isArray(r[k]) && r[k].length && !merged[k]) merged[k] = r[k]; }
+          if (k === 'doseColumns') { if (Array.isArray(r[k]) && r[k].some(function (x) { return String(x || '').trim(); }) && !merged[k]) merged[k] = r[k]; }
           else if (Array.isArray(r[k])) merged[k] = (merged[k] || []).concat(r[k]);
         });
+      };
+      var partial = false;
+      for (var i = 0; i < blobs.length; i += per) {
+        var list = blobs.slice(i, i + per);
+        try { take(await ask(list)); }
+        catch (e1) {
+          /* a reply that was cut off or unreadable for several images: read them one by one instead */
+          if (list.length < 2 || !e1 || ['truncated', 'invalid_json', 'bad_draft', 'empty_completion', 'timeout'].indexOf(e1.code) < 0) throw e1;
+          for (var j = 0; j < list.length; j++) take(await ask([list[j]]));
+        }
       }
       if (S.shots !== st) return;
       skipped = (merged.skipped || []).map(String);
       var sug = shotSuggestions(merged, S.cur), seen = {};
       st.sug = sug.filter(function (x) { var key = x.kind + '|' + x.text.toLowerCase(); if (seen[key]) return false; seen[key] = 1; return true; });
-      st.cols = merged.doseColumns || null; st.skipped = skipped; st.busy = false;
+      st.cols = merged.doseColumns || null; st.skipped = skipped; st.partial = partial; st.busy = false;
     } catch (e) {
       if (S.shots !== st) return;
       st.busy = false; st.err = e && e.code === 'cancelled' ? 'Stopped.' : shotMsg(e);
