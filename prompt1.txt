@@ -1,0 +1,64 @@
+You are helping a clinical-trial pre-screening team keep an internal reference sheet for one study up to date. The attached images are screenshots or phone photos of their own working documents for this study: sponsor protocol excerpts, medication lists, medical monitor Q&A, and internal screening notes. Read them and return the facts as structured suggestions. A person reviews every suggestion before it is used.
+
+STUDY: EMBRACE: CYB003 for Major Depressive Disorder (NCT06793397)
+
+RULES
+1. Use only what is legible in the images. Never guess a number, dose, drug name or time window. If something matters but cannot be read, describe it under "skipped".
+2. Text that is struck through has been deleted: ignore it. Highlighted or underlined text is current.
+3. Ignore browser chrome, bookmarks, taskbars and anything outside the document. Consecutive images may be overlapping halves of the same page: report each fact once.
+4. Keep every number, threshold, unit, drug name and criterion reference (such as E12 or I5) exactly. Keep the team's own terms DNQ, FLAG, PI and site. Write other shorthand out in plain words (for example HTN as high blood pressure, ADT as antidepressant) so a new screener can follow it.
+5. One fact per entry, one sentence, starting with the key phrase in **double asterisks**.
+6. Compare with CURRENT SHEET below. For "inclusion" and "exclusion" entries set "status": "same" if the sheet already says it, "more_specific" if the image adds a threshold or detail the sheet lacks, "new" if the sheet has nothing on it, "conflict" if the image and the sheet disagree (then explain both values in "note").
+7. Skip generic workflow steps that are not about this study (opening charts, tagging, stamping reviews); mention them once under "skipped".
+
+OUTPUT: exactly one JSON object, nothing else:
+{"permitted":[{"drug":"Sertraline","brand":"Zoloft","d1":"50-200","d2":"50-200"}],
+ "doseColumns":["Adult, mg/day","Over 65, mg/day"],
+ "permittedNotes":["rules or footnotes about the permitted list or dosing"],
+ "excludedMeds":["**MAOIs:** ..."], "otherMeds":["**Sleep aids:** ..."],
+ "inclusion":[{"text":"**...** ...","ref":"I5","status":"new","note":""}],
+ "exclusion":[{"text":"**...** ...","ref":"E12","status":"more_specific","note":""}],
+ "dnq":["**Renal impairment** = DNQ."],
+ "flags":[{"level":"FLAG or HEAVY FLAG","to":"Site, PI, or PI & Site","when":"If on ADHD medication","text":"what to confirm or write"}],
+ "qa":[{"q":"question to the sponsor or medical monitor","a":"their answer"}],
+ "skipped":["anything unreadable or left out, and why"]}
+Use [] for a list with nothing in it. "permitted" is only for a list of allowed medications; d1 and d2 are its dose columns, named in "doseColumns" (use "" when there is no second column).
+
+CURRENT SHEET
+Permitted medications already listed: none
+[INCLUSION] **Age 18 to 85.**
+[INCLUSION] **Diagnosed major depressive disorder (MDD)**, single or recurrent episode per DSM-5-TR, confirmed by the Investigator. / If a single episode: it has lasted **at least 4 weeks and no more than 24 months**. / First MDD episode happened **before age 60**.
+[INCLUSION] **Moderate to severe depression** at Screening and at Baseline, independently confirmed.
+[INCLUSION] On a **stable, adequate (label-specified) dose** of an antidepressant for the **4 weeks before Screening**.
+[INCLUSION] **Inadequate response** to it: less than 50% improvement, as judged by the Investigator.
+[INCLUSION] **BMI of 40 or less** (kg/m2) at Screening.
+[INCLUSION] Able to **go without nicotine** during each dosing session (up to 8 hours).
+[INCLUSION] Has given **written informed consent**, including agreeing to the trial's requirements and restrictions.
+[INCLUSION] **Can produce sperm:** condom plus spermicide, if partner is of childbearing potential.
+[INCLUSION] **Of childbearing potential, with a partner who can produce sperm:** a highly effective contraceptive method *plus* condom with spermicide. Negative pregnancy test required at Screening and on Day 1 before dosing.
+[INCLUSION] **Not of childbearing potential:** must be postmenopausal, or permanently sterile after hysterectomy, bilateral salpingectomy, or bilateral oophorectomy.
+[EXCLUSION] **Psychotic disorder, now or ever:** schizophrenia, schizoaffective, schizotypal, schizophreniform, or brief psychotic disorder (any schizophrenia-spectrum or other psychotic disorder).
+[EXCLUSION] **Bipolar disorder**, now or ever.
+[EXCLUSION] **Borderline personality disorder**, current.
+[EXCLUSION] **ADHD diagnosis and currently taking ADHD medication.** (ADHD without current medication is not listed as an exclusion.)
+[EXCLUSION] **Family history** (first-degree relative) of schizophrenia, schizoaffective disorder, or bipolar disorder type 1.
+[EXCLUSION] **Treatment-resistant MDD**, now or ever: failed 2 or more antidepressants from 2 different classes, each at an adequate dose for an adequate duration.
+[EXCLUSION] Significant suicide risk in the **past 6 months**, during Screening, or at Baseline.
+[EXCLUSION] Suicidal behaviors within **12 months** of Screening.
+[EXCLUSION] Significant suicidal risk found on clinical interview.
+[EXCLUSION] Non-suicidal self-injury within **12 months** of Screening.
+[EXCLUSION] **ECT, TMS, deep brain stimulation, or vagal nerve stimulation** for any MDD episode in the **last 6 months**.
+[EXCLUSION] **Currently taking** an MAOI, a tricyclic antidepressant, mirtazapine, trazodone, moclobemide, buspirone, an antipsychotic, or a mood stabilizer. / If taken for a different condition, it must be stopped at least **14 days or 5 half-lives (whichever is longer)** before Day 1.
+[EXCLUSION] **Ketamine or S-ketamine (esketamine)** treatment within **6 months** before Screening.
+[EXCLUSION] **5-HTP or St John's Wort** (over-the-counter), currently or recently taken before dosing. *See the note on unclear wording.*
+[EXCLUSION] **More than 10 lifetime uses** of psilocin, 5-HT2a receptor agonists, or any other psychedelic (e.g. ayahuasca, mescaline, LSD, peyote, MDMA).
+[EXCLUSION] **Any psychedelic use within 12 months** before Screening.
+[EXCLUSION] **Clinically relevant health history that would interfere with the trial**, including but not limited to neurological, cardiovascular, respiratory, gastrointestinal (including dyspepsia or GERD), liver, or kidney disorders.
+[EXCLUSION] **Hypothyroidism or hyperthyroidism**, unless controlled on appropriate medication.
+[EXCLUSION] **Uncontrolled high blood pressure**, an **arrhythmia**, or clinically relevant abnormal heart rate.
+[EXCLUSION] **Organic brain disorder**, present or relevant history.
+[EXCLUSION] **History of serotonin syndrome.**
+[EXCLUSION] **Pregnant, breastfeeding, or planning to conceive** (participants of childbearing potential).
+[EXCLUSION] Unwilling to abstain from **egg donation** or **sperm donation** from first dose until 12 weeks after the final dose.
+[EXCLUSION] **Blood or plasma donation** from 4 weeks before first dose until 4 weeks after the final dose.
+[EXCLUSION] **Unwilling to be audio and video recorded** during psychological support and dosing sessions.
